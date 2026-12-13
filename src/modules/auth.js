@@ -10,6 +10,9 @@ const tokens = require('../lib/tokens');
 const totp = require('../lib/totp');
 const { isDisposableEmail, pwnedCount, verifyTurnstile } = require('../lib/authGuards');
 const { audit } = require('../lib/audit');
+const { clearInsightsCache } = require('../lib/cache');
+const { DEMO_PASSWORD, PUBLIC_DEMO_ACCOUNTS, findDemoAccount } = require('../lib/demoAccounts');
+const { seedDemoData } = require('../../prisma/demo-seed');
 const { authenticate, userSelect, STAFF } = require('../middlewares/auth');
 const { authLimiter } = require('../middlewares/rateLimit');
 
@@ -135,10 +138,67 @@ const checkSecondFactor = async (req, user, code) => {
   return true;
 };
 
-/** Public settings the sign-in and sign-up pages need. */
+/** Public settings the sign-in, sign-up, and demo switcher pages need. */
 router.get('/config', (req, res) =>
-  ok(res, { registrationOpen: env.REGISTRATION_OPEN, turnstileSiteKey: env.TURNSTILE_SITE_KEY ?? null }),
+  ok(res, {
+    registrationOpen: env.REGISTRATION_OPEN,
+    turnstileSiteKey: env.TURNSTILE_SITE_KEY ?? null,
+    demoMode: env.DEMO_MODE,
+    productionUrl: env.DEMO_MODE ? (env.PRODUCTION_URL ?? 'https://sampaimana.hallojanu.me') : null,
+    demoAccounts: env.DEMO_MODE ? PUBLIC_DEMO_ACCOUNTS : [],
+  }),
 );
+
+const demoSwitchSchema = z
+  .object({
+    role: z.enum(['SUPER_ADMIN', 'EDITOR', 'VIEWER', 'CONTRIBUTOR']).optional(),
+    email: z.string().trim().toLowerCase().email().optional(),
+  })
+  .refine((v) => v.role || v.email, { message: 'Pilih peran atau akun demo.' });
+
+/** One-click role switch. Strictly disabled unless DEMO_MODE=true. */
+router.post('/demo-switch', async (req, res) => {
+  if (!env.DEMO_MODE) throw notFound('Endpoint tidak tersedia.');
+  const data = parse(demoSwitchSchema, req.body);
+  const target = findDemoAccount(data);
+  if (!target) throw badRequest('Akun demo tidak ditemukan.');
+
+  const existing = await prisma.user.findUnique({ where: { email: target.email } });
+  const user = existing
+    ? await prisma.user.update({
+        where: { id: existing.id },
+        data: {
+          name: target.name,
+          role: target.role,
+          bannedAt: null,
+          failedLogins: 0,
+          lockedUntil: null,
+          totpSecret: null,
+          totpEnabledAt: null,
+          totpLastStep: null,
+        },
+      })
+    : await prisma.user.create({
+        data: {
+          email: target.email,
+          name: target.name,
+          role: target.role,
+          passwordHash: await bcrypt.hash(DEMO_PASSWORD, 10),
+        },
+      });
+
+  // Revoke previous demo cookie token cleanly so switching roles doesn't accumulate stale tokens.
+  await tokens.revokeRefreshToken(req.cookies?.[tokens.REFRESH_COOKIE]);
+  return ok(res, await startSession(req, res, user), { message: `Berpindah ke ${target.name} (${target.title}).` });
+});
+
+/** Restores the demo database to the curated real-news dataset. Strictly disabled unless DEMO_MODE=true. */
+router.post('/demo-reset', authLimiter, async (req, res) => {
+  if (!env.DEMO_MODE) throw notFound('Endpoint tidak tersedia.');
+  const result = await seedDemoData(prisma, { reset: true });
+  clearInsightsCache();
+  return ok(res, { reset: true, cases: result.cases }, { message: `Data demo dikembalikan (${result.cases} kasus nyata).` });
+});
 
 router.post('/register', authLimiter, async (req, res) => {
   if (!env.REGISTRATION_OPEN) throw forbidden('Pendaftaran akun baru sedang ditutup.');

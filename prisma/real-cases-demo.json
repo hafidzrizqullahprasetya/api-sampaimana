@@ -1,0 +1,1136 @@
+{
+  "generatedAt": "2026-12-13",
+  "note": "Dataset kasus hukum nyata Indonesia dengan tautan sumber berita dan lembaga resmi untuk lingkungan Demo Sampai Mana.",
+  "cases": [
+    {
+      "category": "korupsi",
+      "caseNumber": "82/Pid.Sus-TPK/2024/PN.Jkt.Pus",
+      "title": "Korupsi Tata Niaga Komoditas Timah PT Timah Tbk",
+      "summary": "Perkara tata niaga timah 2015-2022 dengan kerugian negara Rp300 triliun; kasasi Harvey Moeis ditolak MA sehingga vonis 20 tahun penjara berkekuatan hukum tetap.",
+      "description": "Perkara tindak pidana korupsi tata niaga komoditas timah di wilayah IUP PT Timah Tbk (Bangka Belitung) periode 2015-2022. Pengadilan Tipikor Jakarta Pusat memvonis Harvey Moeis 6 tahun 6 bulan pada 23 Desember 2024, diperberat PT DKI Jakarta menjadi 20 tahun penjara dan uang pengganti Rp420 miliar pada 13 Februari 2025, lalu dikuatkan MA melalui penolakan kasasi Nomor 5009 K/PID.SUS/2025 pada 25 Juni 2025.",
+      "institution": "Kejaksaan Agung",
+      "court": "Pengadilan Tipikor Jakarta Pusat",
+      "region": "Bangka Belitung",
+      "defendants": [
+        { "name": "Harvey Moeis", "role": "Terpidana (Perwakilan PT Refined Bangka Tin)" },
+        { "name": "Helena Lim", "role": "Terpidana (Pemilik PT Quantum Skyline Exchange)" }
+      ],
+      "stages": [
+        {
+          "stageType": "PELAPORAN",
+          "startedAt": "2023-10-12",
+          "endedAt": "2023-12-20",
+          "title": "Penyelidikan awal kerja sama smelter PT Timah",
+          "content": "Kejaksaan Agung menyelidiki dugaan penyimpangan kerja sama sewa peralatan peleburan antara PT Timah Tbk dan sejumlah perusahaan smelter swasta di Kepulauan Bangka Belitung.",
+          "sources": [
+            {
+              "title": "MA Tolak Kasasi Harvey Moeis dan Helena Lim",
+              "url": "https://www.hukumonline.com/berita/a/ma-tolak-kasasi-harvey-moeis-dan-helena-lim-lt686669af1f57b/",
+              "publisher": "Hukumonline",
+              "type": "MEDIA",
+              "publishedAt": "2025-07-03",
+              "isVerified": true
+            }
+          ]
+        },
+        {
+          "stageType": "PENYIDIKAN",
+          "startedAt": "2024-03-27",
+          "endedAt": "2024-07-22",
+          "title": "Penetapan tersangka Harvey Moeis dan penyitaan aset",
+          "content": "Penyidik Jampidsus Kejaksaan Agung menetapkan Harvey Moeis dan Helena Lim sebagai tersangka, melakukan penahanan, serta menyita kendaraan mewah, rekening, dan aset terkait dugaan aliran dana berkedok CSR.",
+          "sources": [
+            {
+              "title": "Kasasi Harvey Moeis Ditolak MA, Tetap Dihukum 20 Tahun Penjara",
+              "url": "https://news.detik.com/berita/d-7990408/kasasi-harvey-moeis-ditolak-ma-tetap-dihukum-20-tahun-penjara",
+              "publisher": "detikNews",
+              "type": "MEDIA",
+              "publishedAt": "2025-07-01",
+              "isVerified": true
+            }
+          ]
+        },
+        {
+          "stageType": "PENUNTUTAN",
+          "startedAt": "2024-07-23",
+          "endedAt": "2024-08-13",
+          "title": "Pelimpahan berkas dan surat dakwaan ke Tipikor",
+          "content": "Jaksa Penuntut Umum melimpahkan berkas perkara ke Pengadilan Tipikor Jakarta Pusat dengan dakwaan tindak pidana korupsi bersama-sama dan TPPU.",
+          "sources": []
+        },
+        {
+          "stageType": "PERSIDANGAN",
+          "startedAt": "2024-08-14",
+          "endedAt": "2024-12-22",
+          "title": "Persidangan pembuktian kerugian negara Rp300 triliun",
+          "content": "Persidangan menghadirkan ahli lingkungan dan auditor BPKP untuk mengurai kerugian keuangan negara dan kerusakan ekologis. JPU menuntut Harvey Moeis 12 tahun penjara.",
+          "sources": []
+        },
+        {
+          "stageType": "PUTUSAN",
+          "startedAt": "2024-12-23",
+          "endedAt": "2025-06-25",
+          "title": "Vonis PN 6,5 tahun, banding PT DKI 20 tahun, kasasi MA ditolak",
+          "content": "PN Tipikor Jakarta Pusat menjatuhkan vonis 6 tahun 6 bulan penjara pada 23 Desember 2024. Pada 13 Februari 2025, PT DKI Jakarta memperberat menjadi 20 tahun penjara dan uang pengganti Rp420 miliar. Pada 25 Juni 2025, MA melalui perkara 5009 K/PID.SUS/2025 menolak kasasi sehingga vonis 20 tahun inkrah.",
+          "sources": [
+            {
+              "title": "MA Tolak Kasasi Harvey Moeis, Hukuman Tetap 20 Tahun Penjara",
+              "url": "https://nasional.kompas.com/read/2025/07/01/13553031/ma-tolak-kasasi-harvey-moeis-hukuman-tetap-20-tahun-penjara",
+              "publisher": "Kompas.com",
+              "type": "MEDIA",
+              "publishedAt": "2025-07-01",
+              "isVerified": true
+            },
+            {
+              "title": "PT Jakarta Perberat Hukuman Harvey Moeis",
+              "url": "https://marinews.mahkamahagung.go.id/berita/pt-jakarta-perberat-hukuman-harvey-moeis-0bt",
+              "publisher": "Mahkamah Agung News",
+              "type": "COURT",
+              "publishedAt": "2025-02-13",
+              "isVerified": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "category": "korupsi",
+      "caseNumber": "14/Pid.Sus-TPK/2025/PN.Jkt.Pst",
+      "title": "Korupsi Tata Kelola Minyak Mentah & Produk Kilang Pertamina Patra Niaga",
+      "summary": "Pengondisian produksi kilang dan impor BBM Pertamina periode 2018-2023; kasasi Riva Siahaan ditolak MA pada Oktober 2026 sehingga vonis 7 tahun penjara inkrah.",
+      "description": "Kejaksaan Agung membongkar dugaan korupsi tata kelola minyak mentah dan produk kilang PT Pertamina (Subholding) dan KKKS periode 2018-2023 pada Februari 2025. Mantan Dirut PT Pertamina Patra Niaga Riva Siahaan divonis 9 tahun di PN Tipikor pada 26 Februari 2026, dikurangi menjadi 7 tahun di PT DKI pada Juni 2026, dan diputus inkrah lewat penolakan kasasi MA pada 1 Oktober 2026.",
+      "institution": "Kejaksaan Agung",
+      "court": "Pengadilan Tipikor Jakarta Pusat",
+      "region": "DKI Jakarta",
+      "defendants": [
+        { "name": "Riva Siahaan", "role": "Terpidana (Eks Dirut PT Pertamina Patra Niaga)" },
+        { "name": "Maya Kusmaya", "role": "Terpidana (Eks Direktur Pemasaran Pusat & Niaga)" },
+        { "name": "Edward Corne", "role": "Terpidana (Eks VP Trading Operation)" }
+      ],
+      "stages": [
+        {
+          "stageType": "PELAPORAN",
+          "startedAt": "2025-01-10",
+          "endedAt": "2025-02-23",
+          "title": "Pengusutan pengondisian optimalisasi hilir Pertamina",
+          "content": "Tim penyidik Jampidsus Kejaksaan Agung mengusut dugaan penurunan produksi kilang domestik secara sengaja untuk membuka ruang impor minyak mentah dan produk kilang berharga lebih tinggi.",
+          "sources": []
+        },
+        {
+          "stageType": "PENYIDIKAN",
+          "startedAt": "2025-02-24",
+          "endedAt": "2025-08-20",
+          "title": "Penetapan tersangka dan penahanan Riva Siahaan dkk",
+          "content": "Kejaksaan Agung menetapkan Riva Siahaan bersama jajaran petinggi subholding Pertamina dan pihak broker sebagai tersangka serta melakukan penahanan.",
+          "sources": [
+            {
+              "title": "Divonis 9 Tahun Penjara, Ini Perjalanan Riva Siahaan di Kasus Minyak Mentah",
+              "url": "https://nasional.kompas.com/read/2026/02/26/18254781/divonis-9-tahun-penjara-ini-perjalanan-riva-siahaan-di-kasus-minyak-mentah",
+              "publisher": "Kompas.com",
+              "type": "MEDIA",
+              "publishedAt": "2026-02-26",
+              "isVerified": true
+            }
+          ]
+        },
+        {
+          "stageType": "PENUNTUTAN",
+          "startedAt": "2025-08-21",
+          "endedAt": "2025-09-30",
+          "title": "Pelimpahan berkas dan surat dakwaan JPU",
+          "content": "Berkas perkara para terdakwa klaster Pertamina Patra Niaga dilimpahkan ke Pengadilan Tipikor Jakarta Pusat.",
+          "sources": []
+        },
+        {
+          "stageType": "PERSIDANGAN",
+          "startedAt": "2025-10-06",
+          "endedAt": "2026-02-25",
+          "title": "Persidangan hingga tuntutan 14 tahun penjara",
+          "content": "Pada 13 Februari 2026, Jaksa Penuntut Umum menuntut Riva Siahaan 14 tahun penjara, denda Rp1 miliar, dan uang pengganti Rp5 miliar.",
+          "sources": [
+            {
+              "title": "8 Terdakwa Kasus Korupsi Minyak Mentah Dituntut 14-16 Tahun Bui",
+              "url": "https://news.detik.com/berita/d-8355438/8-terdakwa-kasus-korupsi-minyak-mentah-dituntut-14-16-tahun-bui",
+              "publisher": "detikNews",
+              "type": "MEDIA",
+              "publishedAt": "2026-02-13",
+              "isVerified": true
+            }
+          ]
+        },
+        {
+          "stageType": "PUTUSAN",
+          "startedAt": "2026-02-26",
+          "endedAt": "2026-10-01",
+          "title": "Vonis PN 9 tahun, banding 7 tahun, dan kasasi MA ditolak",
+          "content": "PN Tipikor Jakarta Pusat memvonis Riva Siahaan 9 tahun penjara pada 26 Februari 2026. PT DKI Jakarta memangkas hukuman menjadi 7 tahun penjara pada Juni 2026. Pada 1 Oktober 2026, Mahkamah Agung menolak kasasi JPU dan terdakwa sehingga pidana 7 tahun penjara inkrah.",
+          "sources": [
+            {
+              "title": "Kasasi Ditolak MA, Riva Siahaan Tetap Dibui 7 Tahun",
+              "url": "https://tirto.id/kasasi-ditolak-ma-riva-siahaan-tetap-dibui-7-tahun-hDvk",
+              "publisher": "Tirto.id",
+              "type": "MEDIA",
+              "publishedAt": "2026-10-02",
+              "isVerified": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "category": "korupsi",
+      "caseNumber": "34/Pid.Sus-TPK/2025/PN.Jkt.Pst",
+      "title": "Korupsi Kebijakan Impor Gula Kementerian Perdagangan (Tom Lembong)",
+      "summary": "Penerbitan izin impor gula kristal mentah 2015-2016 kepada pihak swasta; PN Tipikor Jakarta Pusat menjatuhkan vonis 4 tahun 6 bulan penjara.",
+      "description": "Kejaksaan Agung menetapkan mantan Menteri Perdagangan Thomas Trikasih Lembong sebagai tersangka penerbitan persetujuan impor gula kristal mentah periode 2015-2016 yang dinilai merugikan keuangan negara Rp578,1 miliar. Pada 18 Juli 2025, Pengadilan Tipikor Jakarta Pusat memvonis Tom Lembong 4 tahun 6 bulan penjara dan denda Rp750 juta.",
+      "institution": "Kejaksaan Agung",
+      "court": "Pengadilan Tipikor Jakarta Pusat",
+      "region": "DKI Jakarta",
+      "defendants": [
+        { "name": "Thomas Trikasih Lembong", "role": "Terpidana (Menteri Perdagangan 2015-2016)" },
+        { "name": "Charles Sitorus", "role": "Terpidana (Eks Direktur Pengembangan Bisnis PT PPI)" }
+      ],
+      "stages": [
+        {
+          "stageType": "PELAPORAN",
+          "startedAt": "2023-10-03",
+          "endedAt": "2024-10-28",
+          "title": "Penyelidikan importasi gula Kemendag 2015-2016",
+          "content": "Kejaksaan Agung membuka penyelidikan dan memeriksa sekitar 90 saksi serta menggeledah kantor Kementerian Perdagangan terkait impor gula kristal mentah saat stok nasional dinilai surplus.",
+          "sources": []
+        },
+        {
+          "stageType": "PENYIDIKAN",
+          "startedAt": "2024-10-29",
+          "endedAt": "2025-02-10",
+          "title": "Penetapan tersangka dan penahanan Tom Lembong",
+          "content": "Kejaksaan Agung menetapkan Thomas Trikasih Lembong dan Charles Sitorus sebagai tersangka dugaan penyalahgunaan wewenang penerbitan persetujuan impor gula.",
+          "sources": [
+            {
+              "title": "Jejak Kasus Dugaan Korupsi Impor Gula yang Menjerat Tom Lembong",
+              "url": "https://nasional.kompas.com/read/2024/10/30/08103191/jejak-kasus-dugaan-korupsi-impor-gula-yang-menjerat-tom-lembong",
+              "publisher": "Kompas.com",
+              "type": "MEDIA",
+              "publishedAt": "2024-10-30",
+              "isVerified": true
+            }
+          ]
+        },
+        {
+          "stageType": "PENUNTUTAN",
+          "startedAt": "2025-02-11",
+          "endedAt": "2025-03-05",
+          "title": "Pelimpahan berkas dan dakwaan kerugian Rp578,1 miliar",
+          "content": "Jaksa Penuntut Umum menyusun dakwaan dugaan memperkaya korporasi swasta dalam importasi gula kristal mentah.",
+          "sources": []
+        },
+        {
+          "stageType": "PERSIDANGAN",
+          "startedAt": "2025-03-06",
+          "endedAt": "2025-07-17",
+          "title": "Persidangan dan tuntutan 7 tahun penjara",
+          "content": "Jaksa menuntut Tom Lembong 7 tahun penjara. Pihak pembela menekankan kebijakan impor diambil untuk stabilisasi harga dan tanpa niat jahat.",
+          "sources": [
+            {
+              "title": "Perjalanan Kasus Tom Lembong dari Penetapan Tersangka hingga Vonis",
+              "url": "https://www.kompas.com/kalimantan-timur/read/2025/07/19/131500288/perjalanan-kasus-tom-lembong-dari-penetapan-tersangka-hingga?page=all",
+              "publisher": "Kompas.com",
+              "type": "MEDIA",
+              "publishedAt": "2025-07-19",
+              "isVerified": true
+            }
+          ]
+        },
+        {
+          "stageType": "PUTUSAN",
+          "startedAt": "2025-07-18",
+          "endedAt": null,
+          "title": "Vonis 4 tahun 6 bulan penjara dan denda Rp750 juta",
+          "content": "Majelis hakim Pengadilan Tipikor Jakarta Pusat menjatuhkan pidana 4 tahun 6 bulan penjara serta denda Rp750 juta subsider 6 bulan kurungan kepada Tom Lembong.",
+          "sources": [
+            {
+              "title": "Divonis 4,5 Tahun Penjara di Kasus Impor Gula, Tom Lembong: Saya Terbukti Tidak Punya Mens Rea",
+              "url": "https://www.hukumonline.com/berita/a/divonis-4-5-tahun-penjara-di-kasus-impor-gula--tom-lembong--saya-terbukti-tidak-punya-mens-rea-lt687a4dbbcd428/",
+              "publisher": "Hukumonline",
+              "type": "MEDIA",
+              "publishedAt": "2025-07-18",
+              "isVerified": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "category": "korupsi",
+      "caseNumber": "36/Pid.Sus-TPK/2025/PN.Jkt.Pst",
+      "title": "Suap PAW Anggota DPR dan Perkara Harun Masiku (Hasto Kristiyanto)",
+      "summary": "Pengembangan perkara suap eks Komisioner KPU Wahyu Setiawan; Hasto Kristiyanto divonis 3 tahun 6 bulan penjara oleh Pengadilan Tipikor Jakarta Pusat.",
+      "description": "KPK menetapkan Sekjen PDI Perjuangan Hasto Kristiyanto sebagai tersangka dugaan suap pengurusan PAW DPR RI 2019-2024 dan perintangan penyidikan pada Desember 2024. Pada 25 Juli 2025, majelis hakim menyatakan Hasto terbukti dalam dakwaan suap dan menjatuhkan pidana 3 tahun 6 bulan penjara serta denda Rp250 juta, namun menyatakan tidak terbukti untuk dakwaan perintangan penyidikan.",
+      "institution": "KPK",
+      "court": "Pengadilan Tipikor Jakarta Pusat",
+      "region": "DKI Jakarta",
+      "defendants": [
+        { "name": "Hasto Kristiyanto", "role": "Terpidana (Sekretaris Jenderal PDI Perjuangan)" }
+      ],
+      "stages": [
+        {
+          "stageType": "PELAPORAN",
+          "startedAt": "2024-11-15",
+          "endedAt": "2024-12-23",
+          "title": "Pengembangan perkara suap PAW DPR 2019-2024",
+          "content": "KPK mengembangkan penyidikan perkara suap mantan Komisioner KPU Wahyu Setiawan yang berkaitan dengan buronan Harun Masiku.",
+          "sources": []
+        },
+        {
+          "stageType": "PENYIDIKAN",
+          "startedAt": "2024-12-24",
+          "endedAt": "2025-03-06",
+          "title": "Penetapan tersangka dan penahanan di Gedung Merah Putih KPK",
+          "content": "Setelah gugatan praperadilan di PN Jakarta Selatan kandas, KPK resmi menahan Hasto Kristiyanto pada 20 Februari 2025.",
+          "sources": [
+            {
+              "title": "Penjelasan Lengkap KPK saat Tahan Sekjen PDIP Hasto Kristiyanto",
+              "url": "https://news.detik.com/berita/d-7787990/penjelasan-lengkap-kpk-saat-tahan-sekjen-pdip-hasto-kristiyanto",
+              "publisher": "detikNews",
+              "type": "MEDIA",
+              "publishedAt": "2025-02-20",
+              "isVerified": true
+            }
+          ]
+        },
+        {
+          "stageType": "PENUNTUTAN",
+          "startedAt": "2025-03-07",
+          "endedAt": "2025-03-13",
+          "title": "Pelimpahan berkas dakwaan ke Pengadilan Tipikor",
+          "content": "Jaksa KPK melimpahkan surat dakwaan suap penyelenggara negara dan perintangan penyidikan ke PN Tipikor Jakarta Pusat.",
+          "sources": []
+        },
+        {
+          "stageType": "PERSIDANGAN",
+          "startedAt": "2025-03-14",
+          "endedAt": "2025-07-24",
+          "title": "Sidang dakwaan hingga tuntutan 7 tahun penjara",
+          "content": "Sidang perdana dimulai 14 Maret 2025. Pada 3 Juli 2025, JPU menuntut 7 tahun penjara dan denda Rp600 juta, disusul pembacaan pledoi pada 10 Juli 2025.",
+          "sources": []
+        },
+        {
+          "stageType": "PUTUSAN",
+          "startedAt": "2025-07-25",
+          "endedAt": null,
+          "title": "Vonis 3 tahun 6 bulan penjara atas dakwaan suap",
+          "content": "Majelis hakim Pengadilan Tipikor Jakarta Pusat memvonis Hasto Kristiyanto 3 tahun 6 bulan penjara dan denda Rp250 juta atas perkara suap, sementara dakwaan perintangan penyidikan dinyatakan tidak terbukti.",
+          "sources": [
+            {
+              "title": "Hasto Kristiyanto Divonis 3,5 Tahun Penjara Terkait Kasus Suap Harun Masiku",
+              "url": "https://nasional.kompas.com/read/2025/07/25/16291241/hasto-kristiyanto-divonis-35-tahun-penjara-terkait-kasus-suap-harun-masiku",
+              "publisher": "Kompas.com",
+              "type": "MEDIA",
+              "publishedAt": "2025-07-25",
+              "isVerified": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "category": "korupsi",
+      "caseNumber": "27/Pid.Sus-TPK/2021/PN.Jkt.Pus",
+      "title": "Korupsi Pengadaan Bantuan Sosial Covid-19 Kementerian Sosial",
+      "summary": "Suap fee Rp10.000 per paket bansos sembako Covid-19 Jabodetabek; mantan Mensos Juliari P. Batubara divonis 12 tahun penjara.",
+      "description": "Perkara penerimaan suap dari perusahaan rekanan penyedia bantuan sosial sembako penanganan pandemi Covid-19 di Kementerian Sosial RI tahun 2020. Mantan Menteri Sosial Juliari P. Batubara dinyatakan bersalah menerima suap sekitar Rp32,4 miliar dan divonis 12 tahun penjara oleh Pengadilan Tipikor Jakarta Pusat pada 23 Agustus 2021.",
+      "institution": "KPK",
+      "court": "Pengadilan Tipikor Jakarta Pusat",
+      "region": "DKI Jakarta",
+      "defendants": [
+        { "name": "Juliari P. Batubara", "role": "Terpidana (Menteri Sosial 2019-2020)" },
+        { "name": "Adi Wahyono", "role": "Terpidana (Kuasa Pengguna Anggaran Kemensos)" }
+      ],
+      "stages": [
+        {
+          "stageType": "PELAPORAN",
+          "startedAt": "2020-12-05",
+          "endedAt": "2020-12-06",
+          "title": "Operasi tangkap tangan KPK terhadap pejabat Kemensos",
+          "content": "KPK menangkap pejabat Kemensos beserta barang bukti uang tunai miliaran rupiah; Juliari P. Batubara menyerahkan diri ke KPK pada 6 Desember 2020 dini hari.",
+          "sources": []
+        },
+        {
+          "stageType": "PENYIDIKAN",
+          "startedAt": "2020-12-07",
+          "endedAt": "2021-04-15",
+          "title": "Penelusuran aliran dana fee paket bansos sembako",
+          "content": "Penyidik KPK memeriksa puluhan saksi dari Kemensos dan vendor penyedia paket sembako untuk membuktikan pemotongan fee Rp10.000 per paket.",
+          "sources": [
+            {
+              "title": "Skandal Suap Bansos Corona Berujung 12 Tahun Bui bagi Juliari Batubara",
+              "url": "https://news.detik.com/berita/d-5693583/skandal-suap-bansos-corona-berujung-12-tahun-bui-bagi-juliari-batubara",
+              "publisher": "detikNews",
+              "type": "MEDIA",
+              "publishedAt": "2021-08-23",
+              "isVerified": true
+            }
+          ]
+        },
+        {
+          "stageType": "PENUNTUTAN",
+          "startedAt": "2021-04-16",
+          "endedAt": "2021-04-20",
+          "title": "Pelimpahan berkas dan surat dakwaan ke Tipikor",
+          "content": "Jaksa Penuntut Umum KPK melimpahkan perkara ke Pengadilan Tipikor Jakarta Pusat.",
+          "sources": []
+        },
+        {
+          "stageType": "PERSIDANGAN",
+          "startedAt": "2021-04-21",
+          "endedAt": "2021-08-22",
+          "title": "Persidangan pembuktian suap Rp32,4 miliar",
+          "content": "Persidangan menguji aliran dana dari para rekanan bansos. Jaksa menuntut pidana 11 tahun penjara.",
+          "sources": []
+        },
+        {
+          "stageType": "PUTUSAN",
+          "startedAt": "2021-08-23",
+          "endedAt": null,
+          "title": "Vonis 12 tahun penjara, denda Rp500 juta, dan uang pengganti Rp14,5 miliar",
+          "content": "Majelis hakim Pengadilan Tipikor Jakarta Pusat menjatuhkan vonis 12 tahun penjara, lebih tinggi dari tuntutan jaksa, ditambah pencabutan hak politik selama 4 tahun.",
+          "sources": [
+            {
+              "title": "Juliari Batubara Divonis 12 Tahun Penjara, Ini Hal yang Memberatkan dan Meringankan",
+              "url": "https://www.kompas.com/tren/read/2021/08/24/170000865/juliari-batubara-divonis-12-tahun-penjara-ini-hal-yang-memberatkan-dan",
+              "publisher": "Kompas.com",
+              "type": "MEDIA",
+              "publishedAt": "2021-08-24",
+              "isVerified": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "category": "korupsi",
+      "caseNumber": "130/Pid.Sus/TPK/2017/PN.Jkt.Pst",
+      "title": "Korupsi Proyek Pengadaan e-KTP (Setya Novanto)",
+      "summary": "Proyek e-KTP senilai Rp5,9 triliun dengan kerugian negara Rp2,3 triliun; MA mengabulkan PK pada Juni 2025 sehingga hukuman dikurangi menjadi 12,5 tahun.",
+      "description": "Perkara mega-korupsi proyek pengadaan Kartu Tanda Penduduk elektronik (e-KTP) yang menjerat mantan Ketua DPR RI Setya Novanto. PN Tipikor Jakarta Pusat memvonis 15 tahun penjara pada 24 April 2018. Melalui putusan Peninjauan Kembali (PK) Nomor 32 PK/Pid.Sus/2020 pada 4 Juni 2025, Mahkamah Agung memangkas pidana menjadi 12 tahun 6 bulan penjara.",
+      "institution": "KPK",
+      "court": "Pengadilan Tipikor Jakarta Pusat",
+      "region": "DKI Jakarta",
+      "defendants": [
+        { "name": "Setya Novanto", "role": "Terpidana (Ketua DPR RI 2014-2017)" }
+      ],
+      "stages": [
+        {
+          "stageType": "PELAPORAN",
+          "startedAt": "2017-07-17",
+          "endedAt": "2017-09-29",
+          "title": "Penetapan tersangka awal dan gugatan praperadilan",
+          "content": "KPK menetapkan Setya Novanto sebagai tersangka pada 17 Juli 2017, sempat dibatalkan lewat praperadilan sebelum KPK menerbitkan sprindik baru.",
+          "sources": []
+        },
+        {
+          "stageType": "PENYIDIKAN",
+          "startedAt": "2017-11-10",
+          "endedAt": "2017-12-05",
+          "title": "Penetapan kembali tersangka dan penahanan",
+          "content": "KPK kembali menetapkan Setya Novanto sebagai tersangka pada 10 November 2017 dan melakukan penahanan untuk merampungkan berkas perkara.",
+          "sources": [
+            {
+              "title": "MA Pangkas Hukuman Terpidana Korupsi e-KTP Setya Novanto Menjadi 12,5 Tahun",
+              "url": "https://www.rctiplus.com/news/detail/nasional/4799081/ma-pangkas-hukuman-terpidana-korupsi-e-ktp-setya-novanto-menjadi-12-5-tahun",
+              "publisher": "RCTI+",
+              "type": "MEDIA",
+              "publishedAt": "2025-07-02",
+              "isVerified": true
+            }
+          ]
+        },
+        {
+          "stageType": "PENUNTUTAN",
+          "startedAt": "2017-12-06",
+          "endedAt": "2017-12-12",
+          "title": "Pelimpahan berkas perkara ke Pengadilan Tipikor",
+          "content": "Jaksa KPK melimpahkan surat dakwaan terkait rekayasa anggaran dan pengadaan proyek e-KTP Rp5,9 triliun.",
+          "sources": []
+        },
+        {
+          "stageType": "PERSIDANGAN",
+          "startedAt": "2017-12-13",
+          "endedAt": "2018-04-23",
+          "title": "Persidangan di Pengadilan Tipikor Jakarta Pusat",
+          "content": "Sidang mendengarkan keterangan saksi-saksi legislatif, pejabat Kemendagri, dan konsorsium pengadaan e-KTP.",
+          "sources": []
+        },
+        {
+          "stageType": "PUTUSAN",
+          "startedAt": "2018-04-24",
+          "endedAt": "2025-06-04",
+          "title": "Vonis 15 tahun penjara, dipangkas PK MA menjadi 12,5 tahun",
+          "content": "PN Tipikor menjatuhkan 15 tahun penjara, denda Rp500 juta, dan uang pengganti USD 7,3 juta pada 24 April 2018. Pada 4 Juni 2025, MA dalam perkara 32 PK/Pid.Sus/2020 mengabulkan sebagian PK menjadi 12 tahun 6 bulan penjara.",
+          "sources": [
+            {
+              "title": "MA Pangkas Hukuman Terpidana Korupsi e-KTP Setya Novanto Menjadi 12,5 Tahun",
+              "url": "https://www.rctiplus.com/news/detail/nasional/4799081/ma-pangkas-hukuman-terpidana-korupsi-e-ktp-setya-novanto-menjadi-12-5-tahun",
+              "publisher": "RCTI+",
+              "type": "MEDIA",
+              "publishedAt": "2025-07-02",
+              "isVerified": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "category": "pidana-umum",
+      "caseNumber": "796/Pid.B/2022/PN.Jkt.Sel",
+      "title": "Pembunuhan Berencana Brigadir Nofriansyah Yosua Hutabarat",
+      "summary": "Pembunuhan berencana di rumah dinas Duren Tiga; vonis mati Ferdy Sambo diubah MA menjadi penjara seumur hidup pada tingkat kasasi.",
+      "description": "Perkara pembunuhan berencana Brigadir Nofriansyah Yosua Hutabarat di rumah dinas Kadiv Propam Polri, Duren Tiga, pada 8 Juli 2022. PN Jakarta Selatan menjatuhkan pidana mati pada 13 Februari 2023 yang dikuatkan PT DKI (53/PID/2023/PT DKI), lalu diubah MA dalam kasasi 813 K/Pid/2023 pada 8 Agustus 2023 menjadi penjara seumur hidup.",
+      "institution": "Polri / Kejaksaan",
+      "court": "Pengadilan Negeri Jakarta Selatan",
+      "region": "DKI Jakarta",
+      "defendants": [
+        { "name": "Ferdy Sambo", "role": "Terpidana (Eks Kadiv Propam Polri)" },
+        { "name": "Putri Candrawathi", "role": "Terpidana" },
+        { "name": "Richard Eliezer Pudihang Lumiu", "role": "Terpidana (Justice Collaborator)" }
+      ],
+      "stages": [
+        {
+          "stageType": "PELAPORAN",
+          "startedAt": "2022-07-08",
+          "endedAt": "2022-08-08",
+          "title": "Laporan awal skenario baku tembak dan tuntutan autopsi ulang",
+          "content": "Peristiwa awalnya disebut sebagai baku tembak antarajudan. Keluarga korban melaporkan kejanggalan luka jenazah sehingga dibentuk tim khusus Polri.",
+          "sources": []
+        },
+        {
+          "stageType": "PENYIDIKAN",
+          "startedAt": "2022-08-09",
+          "endedAt": "2022-09-30",
+          "title": "Penetapan Ferdy Sambo sebagai tersangka dan pengungkapan rekayasa",
+          "content": "Kapolri mengumumkan Ferdy Sambo sebagai tersangka setelah Richard Eliezer membuka kesaksian bahwa penembakan terjadi atas perintah atasan.",
+          "sources": [
+            {
+              "title": "Tak Jadi Dihukum Mati, MA Vonis Ferdy Sambo Penjara Seumur Hidup",
+              "url": "https://tribratanews.lampung.polri.go.id/detail-post/tak-jadi-dihukum-mati-ma-vonis-ferdy-sambo-penjara-seumur-hidup",
+              "publisher": "Tribrata News Polri",
+              "type": "OFFICIAL",
+              "publishedAt": "2023-08-09",
+              "isVerified": true
+            }
+          ]
+        },
+        {
+          "stageType": "PENUNTUTAN",
+          "startedAt": "2022-10-01",
+          "endedAt": "2022-10-12",
+          "title": "Berkas perkara dinyatakan lengkap (P-21)",
+          "content": "Kejaksaan Agung menyatakan berkas pembunuhan berencana dan perintangan penyidikan lengkap untuk dilimpahkan ke PN Jakarta Selatan.",
+          "sources": []
+        },
+        {
+          "stageType": "PERSIDANGAN",
+          "startedAt": "2022-10-17",
+          "endedAt": "2023-02-12",
+          "title": "Persidangan Pasal 340 KUHP di PN Jakarta Selatan",
+          "content": "Persidangan terbuka membuktikan unsur perencanaan pembunuhan dan upaya penghilangan barang bukti rekaman CCTV.",
+          "sources": []
+        },
+        {
+          "stageType": "PUTUSAN",
+          "startedAt": "2023-02-13",
+          "endedAt": "2023-08-08",
+          "title": "Vonis mati PN Jaksel diubah MA menjadi penjara seumur hidup",
+          "content": "PN Jakarta Selatan menjatuhkan pidana mati pada 13 Februari 2023. Pada kasasi Nomor 813 K/Pid/2023 tanggal 8 Agustus 2023, MA mengubah pidana Ferdy Sambo menjadi penjara seumur hidup dan Putri Candrawathi menjadi 10 tahun.",
+          "sources": [
+            {
+              "title": "MA Tolak Kasasi Sambo, Mengapa Hukumannya Justru Jadi Lebih Ringan?",
+              "url": "https://www.kompas.com/tren/read/2023/08/11/201500565/ma-tolak-kasasi-sambo-mengapa-hukumannya-justru-jadi-lebih-ringan",
+              "publisher": "Kompas.com",
+              "type": "MEDIA",
+              "publishedAt": "2023-08-11",
+              "isVerified": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "category": "pidana-umum",
+      "caseNumber": "454/Pid.B/2024/PN.Sby",
+      "title": "Penganiayaan Berujung Kematian Dini Sera Afrianti (Ronald Tannur)",
+      "summary": "Semula divonis bebas PN Surabaya; MA membatalkan vonis bebas dan menjatuhkan pidana 5 tahun penjara disertai penangkapan 3 hakim terkait dugaan suap.",
+      "description": "Gregorius Ronald Tannur didakwa menganiaya Dini Sera Afrianti hingga meninggal dunia di Surabaya pada Oktober 2023. PN Surabaya memutus bebas pada 24 Juli 2024. Mahkamah Agung melalui putusan kasasi 1466/K/Pid/2024 pada 22 Oktober 2024 membatalkan putusan bebas dan memvonis 5 tahun penjara, disusul penangkapan tiga hakim pemutus perkara atas dugaan suap.",
+      "institution": "Polri / Kejaksaan",
+      "court": "Pengadilan Negeri Surabaya",
+      "region": "Jawa Timur",
+      "defendants": [
+        { "name": "Gregorius Ronald Tannur", "role": "Terpidana" }
+      ],
+      "stages": [
+        {
+          "stageType": "PELAPORAN",
+          "startedAt": "2023-10-04",
+          "endedAt": "2023-10-05",
+          "title": "Kematian Dini Sera Afrianti di Surabaya",
+          "content": "Korban meninggal dunia usai penganiayaan di area tempat hiburan malam Surabaya. Keluarga korban mendesak pengusutan transparan.",
+          "sources": []
+        },
+        {
+          "stageType": "PENYIDIKAN",
+          "startedAt": "2023-10-06",
+          "endedAt": "2024-02-20",
+          "title": "Penetapan tersangka oleh Polrestabes Surabaya",
+          "content": "Penyidik menetapkan Gregorius Ronald Tannur sebagai tersangka dengan barang bukti rekaman CCTV dan hasil visum.",
+          "sources": [
+            {
+              "title": "Batal Bebas, MA Jatuhkan Vonis 5 Tahun Penjara kepada Ronald Tannur",
+              "url": "https://www.metrotvnews.com/read/kWDCZvmB-batal-bebas-ma-jatuhkan-vonis-5-tahun-penjara-kepada-ronald-tannur",
+              "publisher": "MetroTV News",
+              "type": "MEDIA",
+              "publishedAt": "2024-10-23",
+              "isVerified": true
+            }
+          ]
+        },
+        {
+          "stageType": "PENUNTUTAN",
+          "startedAt": "2024-02-21",
+          "endedAt": "2024-03-18",
+          "title": "Pelimpahan berkas perkara ke PN Surabaya",
+          "content": "Jaksa Penuntut Umum melimpahkan berkas dengan dakwaan pembunuhan dan penganiayaan berat mengakibatkan kematian.",
+          "sources": []
+        },
+        {
+          "stageType": "PERSIDANGAN",
+          "startedAt": "2024-03-19",
+          "endedAt": "2024-07-23",
+          "title": "Persidangan di PN Surabaya dengan tuntutan 12 tahun",
+          "content": "Jaksa menuntut terdakwa 12 tahun penjara, namun persidangan berujung pada kontroversi putusan bebas di tingkat pertama.",
+          "sources": []
+        },
+        {
+          "stageType": "PUTUSAN",
+          "startedAt": "2024-07-24",
+          "endedAt": "2024-10-27",
+          "title": "Vonis bebas PN Surabaya dibatalkan MA menjadi 5 tahun penjara",
+          "content": "PN Surabaya memutus bebas pada 24 Juli 2024. Pada 22 Oktober 2024, MA (1466/K/Pid/2024) mengabulkan kasasi jaksa dan memvonis 5 tahun penjara. Eksekusi dilakukan 27 Oktober 2024 setelah tiga hakim PN Surabaya ditangkap atas dugaan suap.",
+          "sources": [
+            {
+              "title": "MA Berhentikan Sementara 3 Hakim yang Vonis Bebas Ronald Tannur",
+              "url": "https://www.hukumonline.com/berita/a/ma-berhentikan-sementara-3-hakim-yang-vonis-bebas-ronald-tannur-lt6719dd928a45c/",
+              "publisher": "Hukumonline",
+              "type": "MEDIA",
+              "publishedAt": "2024-10-24",
+              "isVerified": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "category": "ham",
+      "caseNumber": "923 K/Pid/2023",
+      "title": "Tragedi Kanjuruhan Malang (Aparat Pengamanan & Panpel)",
+      "summary": "Tragedi gas air mata Stadion Kanjuruhan yang menewaskan 135 orang; MA membatalkan vonis bebas dua perwira polisi dan memperberat hukuman Panpel.",
+      "description": "Perkara pidana terkait Tragedi Stadion Kanjuruhan, Malang, 1 Oktober 2022 yang menewaskan 135 suporter. Setelah PN Surabaya sempat memutus bebas dua perwira polisi, Mahkamah Agung melalui putusan kasasi 922 K/Pid/2023 dan 923 K/Pid/2023 pada 23 Agustus 2023 membatalkan vonis bebas dan menjatuhkan pidana 2 tahun hingga 2 tahun 6 bulan penjara, serta memperberat vonis Ketua Panpel Abdul Haris menjadi 2 tahun.",
+      "institution": "Polri / Kejaksaan",
+      "court": "Pengadilan Negeri Surabaya",
+      "region": "Jawa Timur",
+      "defendants": [
+        { "name": "Kompol Wahyu Setyo Pranoto", "role": "Terpidana (Eks Kabag Ops Polres Malang)" },
+        { "name": "AKP Bambang Sidik Achmadi", "role": "Terpidana (Eks Kasat Samapta Polres Malang)" },
+        { "name": "Abdul Haris", "role": "Terpidana (Eks Ketua Panpel Arema FC)" }
+      ],
+      "stages": [
+        {
+          "stageType": "PELAPORAN",
+          "startedAt": "2022-10-01",
+          "endedAt": "2022-10-05",
+          "title": "Tragedi pascapertandingan di Stadion Kanjuruhan",
+          "content": "Penembakan gas air mata ke arah tribun penonton memicu kepanikan massal dan menewaskan 135 orang. TGIPF dibentuk untuk investigasi fakta.",
+          "sources": []
+        },
+        {
+          "stageType": "PENYIDIKAN",
+          "startedAt": "2022-10-06",
+          "endedAt": "2022-12-20",
+          "title": "Penetapan enam tersangka dari unsur aparat dan panitia",
+          "content": "Polri menetapkan tersangka dari unsur panitia pelaksana, security officer, dan aparat kepolisian terkait kelalaian pengamanan.",
+          "sources": [
+            {
+              "title": "MA Batalkan Vonis Bebas 2 Polisi Terdakwa Tragedi Kanjuruhan",
+              "url": "https://nasional.kompas.com/read/2023/08/24/11484471/ma-batalkan-vonis-bebas-2-polisi-terdakwa-tragedi-kanjuruhan",
+              "publisher": "Kompas.com",
+              "type": "MEDIA",
+              "publishedAt": "2023-08-24",
+              "isVerified": true
+            }
+          ]
+        },
+        {
+          "stageType": "PENUNTUTAN",
+          "startedAt": "2022-12-21",
+          "endedAt": "2023-01-15",
+          "title": "Pelimpahan berkas perkara ke PN Surabaya",
+          "content": "Sidang dipindahkan ke PN Surabaya atas alasan keamanan dengan dakwaan kelalaian yang menyebabkan orang lain meninggal dunia.",
+          "sources": []
+        },
+        {
+          "stageType": "PERSIDANGAN",
+          "startedAt": "2023-01-16",
+          "endedAt": "2023-03-15",
+          "title": "Persidangan di PN Surabaya",
+          "content": "Persidangan menuai kritik keluarga korban karena hanya menggunakan pasal kelalaian dan berujung vonis bebas bagi dua perwira polisi di tingkat pertama.",
+          "sources": []
+        },
+        {
+          "stageType": "PUTUSAN",
+          "startedAt": "2023-03-16",
+          "endedAt": "2023-09-25",
+          "title": "Kasasi MA batalkan vonis bebas dan perberat pidana Panpel",
+          "content": "Pada 23 Agustus 2023, MA membatalkan vonis bebas Kompol Wahyu Setyo Pranoto (2,5 tahun) dan AKP Bambang Sidik Achmadi (2 tahun). Pada 25 September 2023, MA memperberat vonis Ketua Panpel Abdul Haris menjadi 2 tahun penjara.",
+          "sources": [
+            {
+              "title": "Tragedi Kanjuruhan: MA Perberat Hukuman Ketua Panitia Pelaksana Arema FC",
+              "url": "https://news.detik.com/berita/d-6951265/tragedi-kanjuruhan-ma-perberat-hukuman-ketua-panitia-pelaksana-arema-fc",
+              "publisher": "detikNews",
+              "type": "MEDIA",
+              "publishedAt": "2023-09-26",
+              "isVerified": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "category": "lingkungan",
+      "caseNumber": "21/Pid.Sus-TPK/2025/PN.Srg",
+      "title": "Pemalsuan Dokumen & Korupsi Pagar Laut Tangerang (Desa Kohod)",
+      "summary": "Pemasangan pagar laut dan pemalsuan surat penguasaan ruang laut pesisir Tangerang; eks Kades Kohod Arsin dan tiga terdakwa divonis 3,5 tahun penjara.",
+      "description": "Perkara pemalsuan dokumen dan tindak pidana korupsi terkait pemasangan pagar laut sepanjang pesisir utara Kabupaten Tangerang di Desa Kohod, Kecamatan Pakuhaji. Pada 13 Januari 2026, Pengadilan Tipikor pada PN Serang menjatuhkan vonis 3 tahun 6 bulan penjara dan denda Rp100 juta kepada mantan Kades Kohod Arsin serta tiga terdakwa lainnya.",
+      "institution": "Bareskrim Polri / Kejaksaan",
+      "court": "Pengadilan Tipikor Serang",
+      "region": "Banten",
+      "defendants": [
+        { "name": "Arsin", "role": "Terpidana (Eks Kepala Desa Kohod)" },
+        { "name": "Ujang Karta", "role": "Terpidana (Eks Sekretaris Desa Kohod)" },
+        { "name": "Septian Prasetyo", "role": "Terpidana" },
+        { "name": "Chandra Eka Agung Wahyudi", "role": "Terpidana" }
+      ],
+      "stages": [
+        {
+          "stageType": "PELAPORAN",
+          "startedAt": "2025-01-09",
+          "endedAt": "2025-02-17",
+          "title": "Temuan pagar laut pesisir utara Tangerang",
+          "content": "Pemasangan pagar bambu di perairan laut Tangerang memicu protes nelayan dan pemeriksaan lapangan oleh KKP serta Bareskrim Polri.",
+          "sources": []
+        },
+        {
+          "stageType": "PENYIDIKAN",
+          "startedAt": "2025-02-18",
+          "endedAt": "2025-07-15",
+          "title": "Penetapan tersangka Kades Kohod Arsin dkk",
+          "content": "Penyidik menetapkan Arsin bersama perangkat desa dan pihak swasta sebagai tersangka pemalsuan dokumen sertifikat di wilayah perairan laut.",
+          "sources": [
+            {
+              "title": "Vonis Ringan Arsin cs Kasus Pagar Laut Sisakan Kejanggalan",
+              "url": "https://mongabay.co.id/2026/01/19/vonis-ringan-arsin-cs-kasus-pagar-laut-sisakan-kejanggalan/",
+              "publisher": "Mongabay Indonesia",
+              "type": "MEDIA",
+              "publishedAt": "2026-01-19",
+              "isVerified": true
+            }
+          ]
+        },
+        {
+          "stageType": "PENUNTUTAN",
+          "startedAt": "2025-07-16",
+          "endedAt": "2025-08-25",
+          "title": "Pelimpahan berkas perkara ke PN Serang",
+          "content": "Jaksa melimpahkan perkara keempat terdakwa ke Pengadilan Tipikor pada PN Serang dengan dakwaan Pasal 9 jo Pasal 18 UU Tipikor.",
+          "sources": []
+        },
+        {
+          "stageType": "PERSIDANGAN",
+          "startedAt": "2025-09-02",
+          "endedAt": "2026-01-12",
+          "title": "Persidangan di Pengadilan Tipikor Serang",
+          "content": "Sidang menguji pemalsuan dokumen agraria dan peran perangkat desa, sementara kelompok masyarakat sipil menyoroti belum tersentuhnya aktor utama.",
+          "sources": []
+        },
+        {
+          "stageType": "PUTUSAN",
+          "startedAt": "2026-01-13",
+          "endedAt": null,
+          "title": "Vonis 3 tahun 6 bulan penjara bagi empat terdakwa",
+          "content": "Majelis hakim PN Serang memvonis Arsin, Ujang Karta, Septian Prasetyo, dan Chandra Eka Agung Wahyudi masing-masing 3 tahun 6 bulan penjara dan denda Rp100 juta.",
+          "sources": [
+            {
+              "title": "Kades Kohod Divonis 3,5 Tahun Penjara di Kasus Pagar Laut Tangerang",
+              "url": "https://news.detik.com/berita/d-8305926/kades-kohod-divonis-3-5-tahun-penjara-di-kasus-pagar-laut-tangerang",
+              "publisher": "detikNews",
+              "type": "MEDIA",
+              "publishedAt": "2026-01-13",
+              "isVerified": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "category": "lingkungan",
+      "caseNumber": "118/Pdt.G/LH/2026/PN.Mdn",
+      "title": "Gugatan Kerusakan Lingkungan & Bencana Ekologis Sumatera (PT Toba Pulp Lestari)",
+      "summary": "PN Medan menghukum PT Toba Pulp Lestari membayar ganti rugi materiil Rp3,89 triliun lebih dan pemulihan lingkungan atas kerusakan ekosistem Sumatera Utara.",
+      "description": "Gugatan perdata lingkungan hidup yang dilayangkan Kementerian Lingkungan Hidup (KLH) terhadap PT Toba Pulp Lestari (TPL) atas kerusakan ekosistem dan dampak bencana ekologis di Sumatera Utara. Pada Desember 2026, Pengadilan Negeri Medan mengabulkan gugatan dengan menghukum korporasi membayar ganti rugi materiil senilai Rp3,89 triliun lebih serta kewajiban pemulihan lingkungan.",
+      "institution": "Kementerian Lingkungan Hidup",
+      "court": "Pengadilan Negeri Medan",
+      "region": "Sumatera Utara",
+      "defendants": [
+        { "name": "PT Toba Pulp Lestari Tbk", "role": "Tergugat (Korporasi Pemegang Konsesi)" }
+      ],
+      "stages": [
+        {
+          "stageType": "PELAPORAN",
+          "startedAt": "2026-01-20",
+          "endedAt": "2026-04-15",
+          "title": "Audit ekologis dan pendaftaran gugatan perdata KLH",
+          "content": "Pascabencana banjir bandang dan longsor akhir 2025 di Sumatera, KLH melakukan verifikasi lapangan dan mendaftarkan gugatan perdata dengan prinsip strict liability.",
+          "sources": []
+        },
+        {
+          "stageType": "PERSIDANGAN",
+          "startedAt": "2026-05-04",
+          "endedAt": "2026-12-10",
+          "title": "Pembuktian kerusakan daerah aliran sungai di PN Medan",
+          "content": "Ahli kehutanan dan hidrologi memaparkan keterkaitan pembukaan lahan konsesi dengan degradasi ekosistem dan kerugian masyarakat.",
+          "sources": [
+            {
+              "title": "PN Medan Hukum PT TPL Bayar Ganti Rugi Rp3,89 Triliun Terkait Kerusakan Lingkungan",
+              "url": "https://sumut.antaranews.com/berita/681571/pn-medan-hukum-pt-tpl-bayar-ganti-rugi-rp389-triliun-terkait-kerusakan-lingkungan",
+              "publisher": "ANTARA Sumut",
+              "type": "MEDIA",
+              "publishedAt": "2026-12-12",
+              "isVerified": true
+            }
+          ]
+        },
+        {
+          "stageType": "PUTUSAN",
+          "startedAt": "2026-12-11",
+          "endedAt": null,
+          "title": "Vonis ganti rugi materiil Rp3,89 triliun dan pemulihan lingkungan",
+          "content": "Majelis hakim PN Medan menyatakan PT Toba Pulp Lestari bertanggung jawab atas kerusakan lingkungan dan menghukum pembayaran ganti rugi Rp3,89 triliun lebih.",
+          "sources": [
+            {
+              "title": "PT TPL Dihukum Bayar Rp3,89 Triliun Lebih atas Bencana Sumatra",
+              "url": "https://www.cnnindonesia.com/nasional/20261212121813-12-1438024/pt-tpl-dihukum-bayar-rp389-triliun-lebih-atas-bencana-sumatra",
+              "publisher": "CNN Indonesia",
+              "type": "MEDIA",
+              "publishedAt": "2026-12-12",
+              "isVerified": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "category": "perdata",
+      "caseNumber": "374/Pdt.G/LH/2019/PN.Jkt.Pus",
+      "title": "Gugatan Warga Negara (Citizen Lawsuit) Polusi Udara Jakarta",
+      "summary": "Gugatan 32 warga terhadap pemerintah atas polusi udara Jakarta; kasasi pemerintah ditolak MA pada November 2023 sehingga putusan perbuatan melawan hukum inkrah.",
+      "description": "Gugatan warga negara (citizen lawsuit) yang diajukan 32 warga tergabung dalam Koalisi Ibukota terhadap Presiden RI, Menteri LHK, Menteri Dalam Negeri, Menteri Kesehatan, serta Gubernur DKI Jakarta, Banten, dan Jawa Barat atas kelalaian memenuhi hak atas udara bersih. Putusan PN Jakarta Pusat 16 September 2021 dikuatkan banding dan inkrah setelah MA menolak kasasi pemerintah pada November 2023.",
+      "institution": "Koalisi Ibukota",
+      "court": "Pengadilan Negeri Jakarta Pusat",
+      "region": "DKI Jakarta",
+      "defendants": [
+        { "name": "Presiden RI dan Menteri Terkait", "role": "Tergugat" },
+        { "name": "Gubernur DKI Jakarta", "role": "Tergugat" },
+        { "name": "Gubernur Banten & Jawa Barat", "role": "Turut Tergugat" }
+      ],
+      "stages": [
+        {
+          "stageType": "PELAPORAN",
+          "startedAt": "2019-07-04",
+          "endedAt": "2019-08-30",
+          "title": "Pendaftaran gugatan warga negara di PN Jakarta Pusat",
+          "content": "Sebanyak 32 warga mendaftarkan gugatan setelah notifikasi 60 hari mengenai memburuknya kualitas udara PM2.5 Jakarta tidak ditindaklanjuti memadai.",
+          "sources": []
+        },
+        {
+          "stageType": "PERSIDANGAN",
+          "startedAt": "2019-09-01",
+          "endedAt": "2021-09-15",
+          "title": "Persidangan pembuktian data baku mutu udara",
+          "content": "Penggugat menghadirkan data pemantauan PM2.5 dan saksi ahli kesehatan masyarakat. Putusan sempat tertunda beberapa kali sepanjang pandemi.",
+          "sources": []
+        },
+        {
+          "stageType": "PUTUSAN",
+          "startedAt": "2021-09-16",
+          "endedAt": "2023-11-18",
+          "title": "Gugatan dikabulkan sebagian dan kasasi pemerintah ditolak MA",
+          "content": "PN Jakarta Pusat menyatakan para tergugat melakukan perbuatan melawan hukum. Pada November 2023, Mahkamah Agung menolak kasasi pemerintah sehingga kewajiban pengetatan baku mutu udara nasional berkekuatan hukum tetap.",
+          "sources": [
+            {
+              "title": "MA Tolak Kasasi, Presiden Dinyatakan Lawan Hukum dalam Kasus Polusi Jakarta",
+              "url": "https://lestari.kompas.com/read/2023/11/19/090000586/ma-tolak-kasasi-presiden-dinyatakan-lawan-hukum-dalam-kasus-polusi-jakarta",
+              "publisher": "Kompas.com",
+              "type": "MEDIA",
+              "publishedAt": "2023-11-19",
+              "isVerified": true
+            },
+            {
+              "title": "Kasasi Pemerintah soal Gugatan Warga tentang Polusi Jakarta Ditolak MA",
+              "url": "https://news.detik.com/berita/d-7040413/kasasi-pemerintah-soal-gugatan-warga-tentang-polusi-jakarta-ditolak-ma",
+              "publisher": "detikNews",
+              "type": "MEDIA",
+              "publishedAt": "2023-11-19",
+              "isVerified": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "category": "korupsi",
+      "caseNumber": "68/Pid.Sus-TPK/2026/PN.Jkt.Pst",
+      "title": "Korupsi Pengelolaan Kuota Haji Kementerian Agama (Yaqut Cholil Qoumas dkk)",
+      "summary": "Persidangan di Pengadilan Tipikor Jakarta Pusat telah melewati tuntutan JPU 7,5 tahun penjara; sidang vonis dijadwalkan 22 Desember 2026.",
+      "description": "Perkara dugaan tindak pidana korupsi pengelolaan dan pembagian kuota haji di Kementerian Agama yang menyeret mantan Menteri Agama Yaqut Cholil Qoumas beserta pihak terkait. Setelah tahap tuntutan (7,5 tahun penjara), pledoi, dan duplik selesai pada awal Desember 2026, majelis hakim Pengadilan Tipikor Jakarta Pusat menjadwalkan sidang putusan pada 22 Desember 2026.",
+      "institution": "KPK",
+      "court": "Pengadilan Tipikor Jakarta Pusat",
+      "region": "DKI Jakarta",
+      "defendants": [
+        { "name": "Yaqut Cholil Qoumas", "role": "Terdakwa (Menteri Agama 2020-2024)" }
+      ],
+      "stages": [
+        {
+          "stageType": "PELAPORAN",
+          "startedAt": "2025-07-10",
+          "endedAt": "2025-12-15",
+          "title": "Penyelidikan pembagian kuota haji tambahan",
+          "content": "KPK menindaklanjuti temuan Pansus Angket Haji DPR dan laporan masyarakat mengenai alokasi kuota haji khusus yang menyimpang dari proporsi undang-undang.",
+          "sources": []
+        },
+        {
+          "stageType": "PENYIDIKAN",
+          "startedAt": "2026-01-12",
+          "endedAt": "2026-06-25",
+          "title": "Penetapan tersangka dan penggeledahan penyelenggara haji",
+          "content": "Penyidik KPK menetapkan tersangka dan memeriksa saksi dari unsur Kementerian Agama serta asosiasi biro perjalanan haji khusus.",
+          "sources": []
+        },
+        {
+          "stageType": "PENUNTUTAN",
+          "startedAt": "2026-06-26",
+          "endedAt": "2026-07-20",
+          "title": "Pelimpahan berkas dakwaan ke Tipikor Jakarta Pusat",
+          "content": "Berkas perkara dinyatakan lengkap dan surat dakwaan dilimpahkan oleh Jaksa Penuntut Umum ke Pengadilan Tipikor Jakarta Pusat.",
+          "sources": []
+        },
+        {
+          "stageType": "PERSIDANGAN",
+          "startedAt": "2026-07-28",
+          "endedAt": null,
+          "dueAt": "2026-12-22",
+          "title": "Menunggu sidang vonis pascatuntutan 7,5 tahun penjara",
+          "content": "Sidang telah melewati agenda tuntutan JPU (7 tahun 6 bulan penjara), nota pembelaan, replik, dan duplik. Majelis hakim menjadwalkan pembacaan vonis pada Selasa, 22 Desember 2026.",
+          "sources": [
+            {
+              "title": "Vonis untuk Yaqut Cholil Qoumas Akan Diketok pada 22 Desember 2026",
+              "url": "https://nasional.kompas.com/read/2026/12/11/17281111/vonis-untuk-yaqut-cholil-qoumas-akan-diketok-pada-22-desember-2026",
+              "publisher": "Kompas.com",
+              "type": "MEDIA",
+              "publishedAt": "2026-12-11",
+              "isVerified": true
+            },
+            {
+              "title": "Sidang Vonis Eks Menag Yaqut Digelar 22 Desember",
+              "url": "https://news.detik.com/berita/d-8793972/sidang-vonis-eks-menag-yaqut-digelar-22-desember",
+              "publisher": "detikNews",
+              "type": "MEDIA",
+              "publishedAt": "2026-12-11",
+              "isVerified": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "category": "korupsi",
+      "caseNumber": "91/Pid.Sus-TPK/Koneksitas/2026/PN.Jkt.Pst",
+      "title": "Korupsi Koneksitas Pengadaan Motor Listrik Program MBG (Badan Gizi Nasional)",
+      "summary": "Berkas 5 terdakwa pengadaan motor listrik operasional BGN 2025-2026 telah dilimpahkan; sidang perdana pembacaan dakwaan dijadwalkan 16 Desember 2026.",
+      "description": "Perkara korupsi koneksitas dalam pengadaan motor listrik untuk operasional Program Makan Bergizi Gratis (MBG) di Badan Gizi Nasional tahun anggaran 2025-2026 yang merugikan negara ratusan miliar rupiah. Lima terdakwa dari unsur pejabat dan rekanan swasta telah dilimpahkan ke PN Jakarta Pusat untuk sidang perdana 16 Desember 2026.",
+      "institution": "Kejaksaan Agung",
+      "court": "Pengadilan Tipikor Jakarta Pusat",
+      "region": "DKI Jakarta",
+      "defendants": [
+        { "name": "5 Terdakwa Koneksitas & Rekanan Pengadaan BGN", "role": "Terdakwa" }
+      ],
+      "stages": [
+        {
+          "stageType": "PELAPORAN",
+          "startedAt": "2026-04-14",
+          "endedAt": "2026-06-10",
+          "title": "Temuan kejanggalan pengadaan kendaraan operasional BGN",
+          "content": "Tim gabungan mencermati dugaan penggelembungan harga dan ketidaksesuaian spesifikasi pengadaan armada motor listrik operasional program MBG.",
+          "sources": []
+        },
+        {
+          "stageType": "PENYIDIKAN",
+          "startedAt": "2026-06-11",
+          "endedAt": "2026-11-24",
+          "title": "Penyidikan koneksitas dan penetapan 5 tersangka",
+          "content": "Penyidikan koneksitas menetapkan lima tersangka dari unsur pejabat/militer aktif serta pihak penyedia swasta.",
+          "sources": []
+        },
+        {
+          "stageType": "PENUNTUTAN",
+          "startedAt": "2026-11-25",
+          "endedAt": null,
+          "dueAt": "2026-12-16",
+          "title": "Pelimpahan berkas dakwaan; sidang perdana dijadwalkan 16 Desember 2026",
+          "content": "Jaksa Penuntut Umum telah melimpahkan berkas perkara ke Pengadilan Tipikor Jakarta Pusat. Agenda pembacaan surat dakwaan perdana dijadwalkan Rabu, 16 Desember 2026.",
+          "sources": [
+            {
+              "title": "PN Jakarta Pusat Segera Gelar Sidang Korupsi Pengadaan Motor Listrik Program MBG",
+              "url": "https://faktakalbar.id/berita/pn-jakarta-pusat-segera-gelar-sidang-korupsi-pengadaan-motor-listrik-program-mbg",
+              "publisher": "Fakta Kalbar",
+              "type": "MEDIA",
+              "publishedAt": "2026-12-10",
+              "isVerified": true
+            },
+            {
+              "title": "Sidang Perdana Kasus Korupsi Pengadaan Motor Listrik MBG Digelar Pekan Depan",
+              "url": "https://tutur.co.id/sidang-perdana-kasus-korupsi-pengadaan-motor-listrik-mbg-digelar-pekan-depan/",
+              "publisher": "Tutur.co.id",
+              "type": "MEDIA",
+              "publishedAt": "2026-12-10",
+              "isVerified": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "category": "korupsi",
+      "caseNumber": "SPRINDIK-KPK/TELKOM-2026/11",
+      "title": "Korupsi Pengadaan Barang & Jasa Fiktif PT Telkom Group (Rp333,6 Miliar)",
+      "summary": "KPK resmi menahan tiga tersangka baru pada akhir November 2026 terkait pengadaan fiktif perangkat IT tahun 2017-2018 dengan kerugian negara Rp333,6 miliar.",
+      "description": "Komisi Pemberantasan Korupsi menyidik dugaan tindak pidana korupsi pengadaan barang dan jasa fiktif di lingkungan PT Telkom Indonesia (Persero) Tbk Group tahun anggaran 2017-2018. Berdasarkan audit BPKP, kerugian keuangan negara mencapai Rp333,6 miliar. Tiga tersangka ditahan selama 20 hari pertama sejak 30 November hingga 19 Desember 2026.",
+      "institution": "KPK",
+      "court": "Belum dilimpahkan",
+      "region": "DKI Jakarta",
+      "defendants": [
+        { "name": "IWS (GM Segmen BMS-2 Divisi Enterprise Services PT Telkom)", "role": "Tersangka" },
+        { "name": "THL (Beneficial Owner Pihak Swasta)", "role": "Tersangka" },
+        { "name": "NG (Pihak Swasta)", "role": "Tersangka" }
+      ],
+      "stages": [
+        {
+          "stageType": "PELAPORAN",
+          "startedAt": "2025-05-12",
+          "endedAt": "2026-08-30",
+          "title": "Audit investigatif transaksi pengadaan fiktif 2017-2018",
+          "content": "Laporan audit mengungkap rangkaian proyek pengadaan barang dan jasa teknologi informasi fiktif di anak usaha dan divisi layanan enterprise PT Telkom Group.",
+          "sources": []
+        },
+        {
+          "stageType": "PENYIDIKAN",
+          "startedAt": "2026-09-01",
+          "endedAt": null,
+          "dueAt": "2026-12-19",
+          "title": "Penahanan tiga tersangka oleh KPK hingga 19 Desember 2026",
+          "content": "Pada 30 November 2026, KPK resmi menahan tiga tersangka (IWS, THL, dan NG) untuk masa penahanan pertama selama 20 hari sementara penyidik mendalami aliran dana kerugian negara Rp333,6 miliar.",
+          "sources": [
+            {
+              "title": "KPK Tahan Tersangka Pengadaan Fiktif di PT Telkom Group, Kerugian Keuangan Negara Rp333,6 Miliar",
+              "url": "https://www.kpk.go.id/id/ruang-informasi/berita/kpk-tahan-tersangka-pengadaan-fiktif-di-pt-telkom-group-kerugian-keuangan-negara-rp3336-miliar",
+              "publisher": "KPK RI",
+              "type": "OFFICIAL",
+              "publishedAt": "2026-11-30",
+              "isVerified": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "category": "lingkungan",
+      "caseNumber": "SPRINDIK-JAMPIDSUS/NIKEL-2026/11",
+      "title": "TPPU & Korupsi Tata Kelola Pertambangan Nikel Sulawesi Tenggara",
+      "summary": "Kejaksaan Agung menetapkan pemilik manfaat PT Bumi Sentosa Jaya (Arif Kurniawan) sebagai tersangka TPPU tata kelola tambang nikel periode 2013-2025.",
+      "description": "Tim penyidik Jampidsus Kejaksaan Agung menyidik dugaan korupsi dan tindak pidana pencucian uang (TPPU) dalam tata kelola pertambangan nikel di Sulawesi Tenggara periode 2013-2025. Setelah menetapkan korporasi PT Bumi Sentosa Jaya sebagai tersangka, penyidik menetapkan beneficial owner Arif Kurniawan sebagai tersangka TPPU pada November 2026.",
+      "institution": "Kejaksaan Agung",
+      "court": "Belum dilimpahkan",
+      "region": "Sulawesi Tenggara",
+      "defendants": [
+        { "name": "Arif Kurniawan", "role": "Tersangka TPPU (Beneficial Owner PT BSJ)" },
+        { "name": "PT Bumi Sentosa Jaya", "role": "Tersangka Korporasi" }
+      ],
+      "stages": [
+        {
+          "stageType": "PELAPORAN",
+          "startedAt": "2026-03-04",
+          "endedAt": "2026-09-18",
+          "title": "Penyelidikan dugaan penambangan ilegal dan aliran hasil tambang nikel",
+          "content": "Kejaksaan Agung menyelidiki dugaan penyimpangan tata kelola izin tambang nikel dan penjualan ore di wilayah Sulawesi Tenggara.",
+          "sources": []
+        },
+        {
+          "stageType": "PENYIDIKAN",
+          "startedAt": "2026-09-19",
+          "endedAt": null,
+          "title": "Penetapan tersangka TPPU Arif Kurniawan dan korporasi PT BSJ",
+          "content": "Pada 25 November 2026, Kejaksaan Agung menetapkan Arif Kurniawan sebagai tersangka TPPU guna menelusuri dan memulihkan aset hasil kejahatan tambang.",
+          "sources": [
+            {
+              "title": "Kejagung Tetapkan Bos Nikel Arif Kurniawan Jadi Tersangka TPPU Tambang",
+              "url": "https://www.cnnindonesia.com/nasional/20261125184232-12-1431501/kejagung-tetapkan-bos-nikel-arif-kurniawan-jadi-tersangka-tppu-tambang",
+              "publisher": "CNN Indonesia",
+              "type": "MEDIA",
+              "publishedAt": "2026-11-25",
+              "isVerified": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "category": "korupsi",
+      "caseNumber": "ADUAN-KPK/2026/12-09",
+      "title": "Laporan Dugaan Penyimpangan Anggaran Kementerian Pertanian 2016-2018 (LHP BPK)",
+      "summary": "LSM LIRA melaporkan dugaan penyimpangan 6 pos anggaran Kementan 2016-2018 senilai Rp22,96 triliun ke KPK pada 9 Desember 2026; masih dalam tahap telaah laporan.",
+      "description": "Pada 9 Desember 2026, LSM Lumbung Informasi Rakyat (LIRA) menyampaikan laporan pengaduan masyarakat ke KPK terkait enam pos anggaran Kementerian Pertanian periode 2016-2018 merujuk LHP BPK (alsintan, benih, pupuk, perluasan lahan, hortikultura, dan irigasi). Perkara masih berada pada tahap awal penerimaan laporan dan verifikasi administratif di KPK dengan menjunjung asas praduga tak bersalah.",
+      "institution": "KPK",
+      "court": "Belum ada",
+      "region": "Nasional",
+      "defendants": [
+        { "name": "Terlapor dalam Aduan Anggaran Kementan 2016-2018", "role": "Terlapor (Tahap Telaah Aduan)" }
+      ],
+      "stages": [
+        {
+          "stageType": "PELAPORAN",
+          "startedAt": "2026-12-09",
+          "endedAt": null,
+          "title": "Penerimaan laporan pengaduan masyarakat oleh KPK",
+          "content": "Laporan pengaduan beserta rujukan temuan LHP BPK diserahkan ke bagian Pengaduan Masyarakat KPK pada 9 Desember 2026 untuk diverifikasi kelengkapan dan substansinya sebelum diputuskan naik ke penyelidikan atau dihentikan.",
+          "sources": [
+            {
+              "title": "Sikapi Aduan LIRA ke KPK, PWRI Ingatkan Publik Kedepankan Asas Praduga Tak Bersalah",
+              "url": "https://nusantara-news.co/2026/12/13/sikapi-aduan-lira-ke-kpk-pwri-ingatkan-publik-kedepankan-asas-praduga-tak-bersalah-pada-wapres-amran/",
+              "publisher": "Nusantara News",
+              "type": "MEDIA",
+              "publishedAt": "2026-12-13",
+              "isVerified": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
