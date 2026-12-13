@@ -21,6 +21,32 @@ enum CaseStatus {
   PENUNTUTAN
   PERSIDANGAN
   PUTUSAN
+  UPAYA_HUKUM
+  KEJADIAN
+  TANGGAP_DARURAT
+  PEMULIHAN
+  BENCANA_SELESAI
+  DETEKSI
+  PEMANTAUAN
+  RESPONS
+  TERKENDALI
+}
+
+enum CaseType {
+  HUKUM
+  BENCANA
+  KESEHATAN_PUBLIK
+}
+
+enum AppealType {
+  BANDING
+  KASASI
+  PK
+}
+
+enum AppealStatus {
+  DIAJUKAN
+  DIPUTUS
 }
 
 enum StageStatus {
@@ -141,7 +167,8 @@ model Defendant {
 model Case {
   id             String              @id @default(uuid())
   slug           String              @unique
-  caseNumber     String              @unique
+  caseType       CaseType            @default(HUKUM)
+  caseNumber     String?              @unique
   title          String
   summary        String?
   description    String              @db.Text
@@ -156,6 +183,8 @@ model Case {
   filedAt        DateTime?
   lastActivityAt DateTime            @default(now())
   isActive       Boolean             @default(true)
+  relatedCases   Case[]              @relation("RelatedCases")
+  relatedFrom    Case[]              @relation("RelatedCases")
   defendants     Defendant[]
   stages         CaseStage[]
   contributions  CaseContribution[]
@@ -180,6 +209,8 @@ model CaseStage {
   caseId      String
   case        Case        @relation(fields: [caseId], references: [id], onDelete: Cascade)
   stageType   CaseStatus
+  appealType  AppealType?
+  appealStatus AppealStatus?
   status      StageStatus @default(PENDING)
   title       String?
   summary     String?     @db.Text

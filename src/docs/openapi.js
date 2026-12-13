@@ -2,7 +2,7 @@
  * OpenAPI 3.1 description of the API. Kept by hand next to the routes so it
  * stays readable; every route in src/modules is listed here.
  */
-const statuses = ['PELAPORAN', 'PENYIDIKAN', 'PENUNTUTAN', 'PERSIDANGAN', 'PUTUSAN'];
+const { CASE_STAGES, STATUS_ORDER: statuses } = require('../lib/labels');
 
 const json = (schema, description = 'OK') => ({
   description,
@@ -49,6 +49,7 @@ module.exports = {
   components: {
     securitySchemes: { bearerAuth: { type: 'http', scheme: 'bearer', bearerFormat: 'JWT' } },
     schemas: {
+      CaseType: { type: 'string', enum: Object.keys(CASE_STAGES) },
       CaseStatus: { type: 'string', enum: statuses },
       Category: {
         type: 'object',
@@ -71,6 +72,8 @@ module.exports = {
         properties: {
           id: { type: 'string' },
           stageType: ref('CaseStatus'),
+          appealType: { type: ['string', 'null'], enum: ['BANDING', 'KASASI', 'PK', null] },
+          appealStatus: { type: ['string', 'null'], enum: ['DIAJUKAN', 'DIPUTUS', null] },
           status: { type: 'string', enum: ['PENDING', 'AKTIF', 'SELESAI'] },
           title: { type: 'string' },
           summary: { type: 'string' },
@@ -85,7 +88,8 @@ module.exports = {
         properties: {
           id: { type: 'string' },
           slug: { type: 'string' },
-          caseNumber: { type: 'string' },
+          caseType: ref('CaseType'),
+          caseNumber: { type: ['string', 'null'] },
           title: { type: 'string' },
           summary: { type: 'string' },
           currentStatus: ref('CaseStatus'),
@@ -280,6 +284,7 @@ module.exports = {
           query('q', { type: 'string' }, 'Cari judul, nomor perkara, lembaga, nama pihak'),
           query('status', { type: 'string' }, 'Satu atau beberapa status, dipisah koma'),
           query('category', { type: 'string' }, 'Slug kategori'),
+          query('caseType', ref('CaseType'), 'Jenis kasus'),
           query('sort', { type: 'string', enum: ['updated', 'newest', 'oldest', 'title'] }),
           ...pageParams,
         ],

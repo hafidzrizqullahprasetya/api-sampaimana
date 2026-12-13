@@ -65,8 +65,12 @@ describe('buildWhere (public case search)', () => {
 });
 
 describe('labels', () => {
-  it('orders the five stages and labels each one', () => {
-    expect(labels.STATUS_ORDER).toEqual(['PELAPORAN', 'PENYIDIKAN', 'PENUNTUTAN', 'PERSIDANGAN', 'PUTUSAN']);
+  it('orders each workflow and labels every stage', () => {
+    expect(labels.CASE_STAGES).toEqual({
+      HUKUM: ['PELAPORAN', 'PENYIDIKAN', 'PENUNTUTAN', 'PERSIDANGAN', 'PUTUSAN', 'UPAYA_HUKUM'],
+      BENCANA: ['KEJADIAN', 'TANGGAP_DARURAT', 'PEMULIHAN', 'BENCANA_SELESAI'],
+      KESEHATAN_PUBLIK: ['DETEKSI', 'PEMANTAUAN', 'RESPONS', 'TERKENDALI'],
+    });
     labels.STATUS_ORDER.forEach((s) => expect(labels.STATUS_LABEL[s]).toBeTruthy());
   });
 });

@@ -28,7 +28,7 @@ const withVerified = (rows) =>
 const durationRows = async () =>
   withVerified(
     await prisma.case.findMany({
-      where: { isActive: true },
+      where: { isActive: true, caseType: 'HUKUM' },
       select: {
         institution: true,
         court: true,

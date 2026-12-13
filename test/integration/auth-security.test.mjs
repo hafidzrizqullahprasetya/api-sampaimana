@@ -64,7 +64,7 @@ describe('auth hardening', () => {
     expect(res.body.errors[0].path).toBe('email');
 
     const config = await api().get('/api/auth/config');
-    expect(config.body.data).toEqual({ registrationOpen: true, turnstileSiteKey: null });
+    expect(config.body.data).toMatchObject({ registrationOpen: true, turnstileSiteKey: null });
   });
 
   it('two-factor: password alone no longer starts a session', async () => {

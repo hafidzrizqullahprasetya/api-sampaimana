@@ -6,12 +6,12 @@ const { ok, created, parse, notFound, badRequest, conflict, forbidden, paginatio
 const { uniqueSlug } = require('../lib/slug');
 const { audit, recordRevision } = require('../lib/audit');
 const { notifyFollowers, notifyUser } = require('../lib/notify');
-const { getCase, createStageTx, announceStage, touch } = require('../lib/stages');
+const { getCase, createStageTx, announceStage, touch, validateStage } = require('../lib/stages');
 const { slugify } = require('../lib/slug');
 const { loadAttention } = require('../lib/attention');
 const { clearInsightsCache } = require('../lib/cache');
 const { revokeAllForUser } = require('../lib/tokens');
-const { STATUS_ORDER, STATUS_LABEL, STAGE_STATUS_LABEL } = require('../lib/labels');
+const { CASE_STAGES, STATUS_ORDER, STATUS_LABEL, STAGE_STATUS_LABEL } = require('../lib/labels');
 const { authenticate, authorize, STAFF, EDITORS } = require('../middlewares/auth');
 const { resolveStored } = require('../middlewares/upload');
 
@@ -58,12 +58,14 @@ const sippUrlSchema = z.preprocess(
 const withSlugs = (defendants) => defendants.map((d) => ({ ...d, slug: slugify(d.name) || 'pihak' }));
 
 const caseSchema = z.object({
-  caseNumber: z.string().trim().min(1, 'Nomor perkara wajib diisi.').max(120),
+  relatedSlugs: z.array(z.string().trim().min(1).max(220)).max(20).optional(),
+  caseType: z.enum(Object.keys(CASE_STAGES)).optional(),
+  caseNumber: optionalText(120),
   title: z.string().trim().min(5, 'Judul minimal 5 karakter.').max(200),
   summary: optionalText(280),
   description: z.string().trim().min(20, 'Deskripsi minimal 20 karakter.').max(20000),
   categoryId: z.string().uuid('Pilih kategori.'),
-  currentStatus: statusEnum.default('PELAPORAN'),
+  currentStatus: statusEnum.optional(),
   institution: optionalText(120),
   court: optionalText(160),
   region: optionalText(120),
@@ -73,7 +75,40 @@ const caseSchema = z.object({
   reason: optionalText(1000),
 });
 
+function parseCase(body, existing) {
+  const data = parse(caseSchema, body);
+  data.caseType ??= existing?.caseType ?? 'HUKUM';
+  data.currentStatus ??= existing?.currentStatus ?? CASE_STAGES[data.caseType][0];
+  data.caseNumber = data.caseNumber || null;
+  if (existing && data.caseType !== existing.caseType) throw badRequest('Jenis kasus ditetapkan saat dibuat.');
+  if (data.caseType === 'HUKUM' && !data.caseNumber) throw badRequest('Nomor perkara wajib diisi.');
+  if (!CASE_STAGES[data.caseType].includes(data.currentStatus)) throw badRequest('Tahap tidak sesuai dengan jenis kasus.');
+  if (data.currentStatus === 'UPAYA_HUKUM' && existing?.currentStatus !== 'UPAYA_HUKUM') {
+    throw badRequest('Tambahkan Upaya Hukum melalui linimasa.');
+  }
+  if (data.caseType !== 'HUKUM') {
+    data.court = null;
+    data.sippUrl = null;
+  }
+  return data;
+}
+
+const appealFields = {
+  appealType: z.enum(['BANDING', 'KASASI', 'PK']).nullish(),
+  appealStatus: z.enum(['DIAJUKAN', 'DIPUTUS']).nullish(),
+};
+
+async function relatedTargets(slugs, ownSlug) {
+  if (!slugs) return undefined;
+  const unique = [...new Set(slugs)];
+  if (unique.includes(ownSlug)) throw badRequest('Kasus tidak bisa ditautkan ke dirinya sendiri.');
+  const rows = await prisma.case.findMany({ where: { slug: { in: unique } }, select: { id: true } });
+  if (rows.length !== unique.length) throw badRequest('Ada slug kasus terkait yang tidak ditemukan.');
+  return rows;
+}
+
 const stageSchema = z.object({
+  ...appealFields,
   stageType: statusEnum,
   status: stageStatusEnum.default('AKTIF'),
   title: optionalText(200),
@@ -210,6 +245,8 @@ router.get('/cases/:id', async (req, res) => {
         include: { article: true, sources: { orderBy: { createdAt: 'asc' } } },
       },
       sources: { orderBy: { createdAt: 'asc' }, include: { verifiedBy: { select: { name: true } } } },
+      relatedCases: { select: { slug: true, title: true } },
+      relatedFrom: { select: { slug: true, title: true } },
       revisions: { orderBy: { createdAt: 'desc' }, take: 50, include: { user: { select: { name: true } } } },
       _count: { select: { follows: true } },
     },
@@ -219,10 +256,11 @@ router.get('/cases/:id', async (req, res) => {
 });
 
 router.post('/cases', canEdit, async (req, res) => {
-  const { defendants, reason, ...data } = parse(caseSchema, req.body);
+  const { defendants, reason, relatedSlugs, ...data } = parseCase(req.body);
   const slug = await uniqueSlug(prisma.case, data.title);
+  const related = await relatedTargets(relatedSlugs, slug);
   const result = await prisma.$transaction(async (tx) => {
-    const caseRow = await tx.case.create({ data: { ...data, slug, defendants: { create: withSlugs(defendants) } } });
+    const caseRow = await tx.case.create({ data: { ...data, slug, relatedCases: { connect: related ?? [] }, defendants: { create: withSlugs(defendants) } } });
     await tx.caseStage.create({
       data: {
         caseId: caseRow.id,
@@ -264,7 +302,7 @@ const FIELD_LABEL = {
 router.put('/cases/:id', canEdit, async (req, res) => {
   const existing = await prisma.case.findUnique({ where: { id: req.params.id }, include: { defendants: true } });
   if (!existing) throw notFound('Kasus tidak ditemukan.');
-  const { defendants, reason, ...data } = parse(caseSchema, req.body);
+  const { defendants, reason, relatedSlugs, ...data } = parseCase(req.body, existing);
 
   const statusChanged = data.currentStatus !== existing.currentStatus;
   if (statusChanged && !reason) {
@@ -280,6 +318,7 @@ router.put('/cases/:id', canEdit, async (req, res) => {
 
   const slug = data.title !== existing.title ? await uniqueSlug(prisma.case, data.title, existing.id) : existing.slug;
 
+  const related = await relatedTargets(relatedSlugs, existing.slug);
   const updated = await prisma.$transaction(async (tx) => {
     if (defendantsChanged) await tx.defendant.deleteMany({ where: { caseId: existing.id } });
     const row = await tx.case.update({
@@ -288,6 +327,7 @@ router.put('/cases/:id', canEdit, async (req, res) => {
         ...data,
         slug,
         filedAt: data.filedAt ?? null,
+        ...(related ? { relatedCases: { set: related } } : {}),
         lastActivityAt: changed.length ? new Date() : existing.lastActivityAt,
         ...(defendantsChanged ? { defendants: { create: withSlugs(defendants) } } : {}),
       },
@@ -367,12 +407,15 @@ router.put('/stages/:id', canEdit, async (req, res) => {
   const data = parse(stageSchema, req.body);
   const existing = await prisma.caseStage.findUnique({ where: { id: req.params.id }, include: { case: true } });
   if (!existing) throw notFound('Tahapan tidak ditemukan.');
+  validateStage(existing.case, data);
 
   const { stage, previousStatus } = await prisma.$transaction(async (tx) => {
     const row = await tx.caseStage.update({
       where: { id: existing.id },
       data: {
         stageType: data.stageType,
+        appealType: data.appealType ?? null,
+        appealStatus: data.appealStatus ?? null,
         status: data.status,
         title: data.title ?? null,
         summary: data.summary ?? null,
@@ -382,6 +425,9 @@ router.put('/stages/:id', canEdit, async (req, res) => {
       },
     });
     const diffs = [];
+    if (existing.appealType !== row.appealType || existing.appealStatus !== row.appealStatus) {
+      diffs.push([row.appealType, row.appealStatus].filter(Boolean).join(' ') || 'rincian upaya hukum');
+    }
     if (existing.status !== row.status) diffs.push(`status ${STAGE_STATUS_LABEL[existing.status]} → ${STAGE_STATUS_LABEL[row.status]}`);
     if (existing.stageType !== row.stageType) diffs.push(`jenis ${STATUS_LABEL[existing.stageType]} → ${STATUS_LABEL[row.stageType]}`);
     if (fmtDate(existing.startedAt) !== fmtDate(row.startedAt)) diffs.push(`mulai ${fmtDate(existing.startedAt)} → ${fmtDate(row.startedAt)}`);
@@ -404,7 +450,9 @@ router.put('/stages/:id', canEdit, async (req, res) => {
     return { stage: row, previousStatus: prev };
   });
 
-  if (previousStatus) announceStage(existing.case, stage, previousStatus, req.user.id);
+  if (previousStatus || existing.appealType !== stage.appealType || existing.appealStatus !== stage.appealStatus) {
+    announceStage(existing.case, stage, previousStatus, req.user.id);
+  }
   audit(req, 'UPDATE_STAGE', 'CaseStage', stage.id, { caseId: existing.caseId });
   return ok(res, stage, { message: 'Tahapan diperbarui.' });
 });
@@ -573,7 +621,7 @@ router.get('/contributions', async (req, res) => {
       skip: (page - 1) * limit,
       take: limit,
       include: {
-        case: { select: { id: true, title: true, slug: true, caseNumber: true, currentStatus: true } },
+        case: { select: { id: true, title: true, slug: true, caseNumber: true, currentStatus: true, caseType: true } },
         user: { select: { id: true, name: true, email: true, createdAt: true } },
         reviewedBy: { select: { name: true } },
       },
@@ -630,6 +678,7 @@ const reviewSchema = z
     // Optional: turn the contribution into a timeline stage.
     apply: z
       .object({
+        ...appealFields,
         stageType: statusEnum,
         status: stageStatusEnum.default('AKTIF'),
         title: optionalText(200),

@@ -3,7 +3,7 @@ const fs = require('fs/promises');
 const { z } = require('zod');
 const prisma = require('../lib/prisma');
 const { ok, created, parse, badRequest, HttpError, pagination, pageMeta } = require('../lib/http');
-const { STATUS_ORDER } = require('../lib/labels');
+const { CASE_STAGES, STATUS_ORDER } = require('../lib/labels');
 const { authenticate } = require('../middlewares/auth');
 const { writeLimiter } = require('../middlewares/rateLimit');
 const { proofUpload, resolveStored } = require('../middlewares/upload');
@@ -100,7 +100,10 @@ const removeStored = (files) =>
 router.post('/contributions', writeLimiter, proofUpload, async (req, res) => {
   try {
     const data = parse(contributionSchema, req.body);
-    const target = await findCaseKey(data.caseId);
+    const target = await findCaseKey(data.caseId, { id: true, caseType: true });
+    if (data.proposedStage && !CASE_STAGES[target.caseType ?? 'HUKUM'].includes(data.proposedStage)) {
+      throw badRequest('Tahap tidak sesuai dengan jenis kasus.');
+    }
     const files = req.storedFiles || [];
 
     if (data.proofLinks.length === 0 && files.length === 0) {

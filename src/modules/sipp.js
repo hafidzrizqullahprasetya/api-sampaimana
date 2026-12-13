@@ -41,6 +41,7 @@ const loadExisting = (caseId, db = prisma) =>
 router.post('/cases/:id/sipp/preview', ...guard, async (req, res) => {
   const { input: text } = parse(previewSchema, req.body);
   const caseRow = await getCase(req.params.id);
+  if (caseRow.caseType !== 'HUKUM') throw badRequest('Impor SIPP hanya untuk kasus hukum.');
   const parsed = parseSipp(text);
   const proposals = proposeStages(parsed, await loadExisting(caseRow.id));
   return ok(res, { parsed, proposals, warnings: parsed.warnings });
@@ -49,6 +50,7 @@ router.post('/cases/:id/sipp/preview', ...guard, async (req, res) => {
 router.post('/cases/:id/sipp/apply', ...guard, async (req, res) => {
   const { input: text, keys, sippUrl } = parse(applySchema, req.body);
   const initial = await getCase(req.params.id);
+  if (initial.caseType !== 'HUKUM') throw badRequest('Impor SIPP hanya untuk kasus hukum.');
 
   const result = await prisma.$transaction(async (tx) => {
     // Re-parse on the server and compare against what is stored *now*, so stale

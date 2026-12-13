@@ -1,7 +1,7 @@
 const express = require('express');
 const prisma = require('../lib/prisma');
 const { ok } = require('../lib/http');
-const { STATUS_ORDER } = require('../lib/labels');
+const { CASE_STAGES, STATUS_ORDER } = require('../lib/labels');
 
 const router = express.Router();
 
@@ -47,7 +47,7 @@ router.get('/stats', async (req, res) => {
         WHERE c."isActive" AND s."endedAt" IS NOT NULL AND s."endedAt" >= s."startedAt"
         GROUP BY s."stageType"`,
       prisma.caseStage.findMany({
-        where: { status: 'AKTIF', case: { isActive: true, currentStatus: { not: 'PUTUSAN' } } },
+        where: { status: 'AKTIF', case: { isActive: true, currentStatus: { notIn: ['PUTUSAN', 'BENCANA_SELESAI', 'TERKENDALI'] } } },
         orderBy: { startedAt: 'asc' },
         take: 5,
         select: {
@@ -80,20 +80,28 @@ router.get('/stats', async (req, res) => {
   const verifiedSources = sourceCounts.find((s) => s.isVerified)?._count._all ?? 0;
   const totalSources = sourceCounts.reduce((a, s) => a + s._count._all, 0);
 
+  const summarizeStage = (stageType) =>
+    durations.find((entry) => entry.stageType === stageType) ?? { stageType, avgDays: null, medianDays: null, count: 0 };
+  const stageDurationsByCaseType = Object.fromEntries(
+    Object.entries(CASE_STAGES).map(([type, stages]) => [type, stages.map(summarizeStage)]),
+  );
+
   return ok(res, {
     totals: {
       cases: total,
-      ongoing: total - byStatus.PUTUSAN,
+      ongoing: total - byStatus.PUTUSAN - byStatus.BENCANA_SELESAI - byStatus.TERKENDALI,
       decided: byStatus.PUTUSAN,
       sources: totalSources,
       verifiedSources,
       followers,
     },
     byStatus,
+    byCaseType: Object.fromEntries(Object.entries(CASE_STAGES).map(([type, stages]) => [
+      type, Object.fromEntries(stages.map((stage) => [stage, byStatus[stage]])),
+    ])),
     byCategory: byCategory.map(({ _count, ...c }) => ({ ...c, count: _count.cases })),
-    stageDurations: STATUS_ORDER.map(
-      (stageType) => durations.find((d) => d.stageType === stageType) ?? { stageType, avgDays: null, medianDays: null, count: 0 },
-    ),
+    stageDurations: stageDurationsByCaseType.HUKUM.filter(({ stageType }) => stageType !== 'UPAYA_HUKUM'),
+    stageDurationsByCaseType,
     longestActive: longestActive.map((s) => ({
       ...s,
       daysRunning: Math.floor((Date.now() - s.startedAt.getTime()) / 86400000),

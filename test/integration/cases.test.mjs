@@ -132,3 +132,79 @@ describe('cases & timeline', () => {
     expect(res.body.data.stageDurations).toHaveLength(5);
   });
 });
+
+describe('case types and legal remedies', () => {
+  let editor;
+  beforeEach(async () => {
+    await resetDb();
+    editor = await makeUser('EDITOR');
+  });
+  afterAll(() => prisma.$disconnect());
+
+  const addStage = (item, stage) =>
+    api().post(`/api/admin/cases/${item.id}/stages`).set('Authorization', `Bearer ${editor.token}`).send(stage);
+
+  it('keeps the original verdict and publishes separate appeal milestones', async () => {
+    const item = await makeCase(editor.token, {
+      title: 'Perkara Brigadir J untuk pengujian',
+      currentStatus: 'PUTUSAN',
+      filedAt: '2023-02-13',
+    });
+    const follower = await makeUser();
+    await api().post(`/api/cases/${item.slug}/follow`).set('Authorization', `Bearer ${follower.token}`).expect(200);
+    await addStage(item, { stageType: 'UPAYA_HUKUM' }).expect(400);
+
+    const milestones = [
+      ['BANDING', 'DIAJUKAN', '2023-02-15'],
+      ['BANDING', 'DIPUTUS', '2023-04-12'],
+      ['KASASI', 'DIAJUKAN', '2023-05-02'],
+      ['KASASI', 'DIPUTUS', '2023-08-08'],
+      ['PK', 'DIAJUKAN', '2024-01-01'],
+    ];
+    for (const [appealType, appealStatus, startedAt] of milestones) {
+      await addStage(item, { stageType: 'UPAYA_HUKUM', appealType, appealStatus, startedAt }).expect(201);
+    }
+
+    const detail = (await api().get(`/api/cases/${item.slug}`).expect(200)).body.data;
+    expect(detail).toMatchObject({ caseType: 'HUKUM', currentStatus: 'UPAYA_HUKUM' });
+    expect(detail.stages[0]).toMatchObject({ stageType: 'PUTUSAN', status: 'SELESAI' });
+    expect(detail.stages.slice(1).map(({ appealType, appealStatus }) => [appealType, appealStatus]))
+      .toEqual(milestones.map(([type, status]) => [type, status]));
+    await flush();
+    const notes = await api().get('/api/me/notifications').set('Authorization', `Bearer ${follower.token}`).expect(200);
+    expect(notes.body.data.map((note) => note.body)).toEqual(expect.arrayContaining([
+      expect.stringContaining('Banding diajukan'),
+      expect.stringContaining('Kasasi diputus'),
+    ]));
+  });
+
+  it('publishes non-legal workflows without case numbers and links cases both ways', async () => {
+    const legal = await makeCase(editor.token);
+    const disaster = await makeCase(editor.token, {
+      title: 'Tanggap darurat kebakaran hutan',
+      caseType: 'BENCANA',
+      caseNumber: null,
+      currentStatus: 'TANGGAP_DARURAT',
+      relatedSlugs: [legal.slug],
+    });
+    const health = await makeCase(editor.token, {
+      title: 'Pemantauan kesehatan publik',
+      caseType: 'KESEHATAN_PUBLIK',
+      caseNumber: null,
+      currentStatus: 'TERKENDALI',
+    });
+    await addStage(disaster, { stageType: 'PERSIDANGAN' }).expect(400);
+    await addStage(health, { stageType: 'PEMANTAUAN' }).expect(201);
+    const list = (await api().get('/api/cases?caseType=KESEHATAN_PUBLIK').expect(200)).body.data;
+    expect(list).toEqual([expect.objectContaining({ id: health.id, caseNumber: null, currentStatus: 'PEMANTAUAN' })]);
+    const legalDetail = (await api().get(`/api/cases/${legal.slug}`).expect(200)).body.data;
+    const disasterDetail = (await api().get(`/api/cases/${disaster.slug}`).expect(200)).body.data;
+    expect(legalDetail.relatedFrom).toEqual([expect.objectContaining({ slug: disaster.slug })]);
+    expect(disasterDetail.relatedCases).toEqual([expect.objectContaining({ slug: legal.slug })]);
+    const stats = (await api().get('/api/stats').expect(200)).body.data;
+    expect(stats.byCaseType.KESEHATAN_PUBLIK.PEMANTAUAN).toBe(1);
+    expect(stats.stageDurationsByCaseType.KESEHATAN_PUBLIK.map(({ stageType }) => stageType))
+      .toEqual(['DETEKSI', 'PEMANTAUAN', 'RESPONS', 'TERKENDALI']);
+    expect((await api().get('/api/cases/export.csv').expect(200)).text).toContain('BENCANA');
+  });
+});

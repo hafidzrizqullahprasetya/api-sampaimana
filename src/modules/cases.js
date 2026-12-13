@@ -3,7 +3,7 @@ const { z } = require('zod');
 const prisma = require('../lib/prisma');
 const { ok, created, parse, notFound, pagination, pageMeta } = require('../lib/http');
 const { isUuid } = require('../lib/slug');
-const { STATUS_ORDER, STATUS_LABEL } = require('../lib/labels');
+const { CASE_STAGES, STATUS_ORDER, STATUS_LABEL } = require('../lib/labels');
 const { authenticate, optionalAuth } = require('../middlewares/auth');
 const { writeLimiter } = require('../middlewares/rateLimit');
 
@@ -12,6 +12,7 @@ const router = express.Router();
 const statusEnum = z.enum(STATUS_ORDER);
 
 const listSchema = pagination.extend({
+  caseType: z.enum(Object.keys(CASE_STAGES)).optional(),
   q: z.string().trim().max(120).optional(),
   status: z
     .string()
@@ -29,7 +30,7 @@ const SORTS = {
   title: [{ title: 'asc' }],
 };
 
-const buildWhere = ({ q, status, category }) => {
+const buildWhere = ({ q, status, category, caseType }) => {
   const where = { isActive: true };
   if (q) {
     where.OR = [
@@ -42,6 +43,7 @@ const buildWhere = ({ q, status, category }) => {
     ];
   }
   if (status?.length) where.currentStatus = { in: status };
+  if (caseType) where.caseType = caseType;
   if (category) where.category = { slug: category };
   return where;
 };
@@ -53,7 +55,7 @@ const listInclude = {
     where: { status: 'AKTIF' },
     orderBy: { startedAt: 'desc' },
     take: 1,
-    select: { stageType: true, startedAt: true, dueAt: true, title: true },
+    select: { stageType: true, appealType: true, appealStatus: true, startedAt: true, dueAt: true, title: true },
   },
   _count: { select: { follows: true, sources: true, stages: true } },
 };
@@ -111,7 +113,7 @@ const exportRows = () =>
       defendants: { select: { name: true, role: true } },
       stages: {
         orderBy: { startedAt: 'asc' },
-        select: { stageType: true, status: true, title: true, startedAt: true, endedAt: true, dueAt: true },
+        select: { stageType: true, appealType: true, appealStatus: true, status: true, title: true, startedAt: true, endedAt: true, dueAt: true },
       },
       sources: {
         select: { title: true, url: true, publisher: true, type: true, isVerified: true, publishedAt: true },
@@ -123,13 +125,13 @@ router.get('/export.csv', async (req, res) => {
   const rows = await exportRows();
   const header = [
     'slug', 'nomor_perkara', 'judul', 'kategori', 'status', 'lembaga', 'pengadilan', 'wilayah',
-    'tanggal_mulai', 'pihak', 'jumlah_tahapan', 'jumlah_sumber', 'pembaruan_terakhir',
+    'tanggal_mulai', 'pihak', 'jumlah_tahapan', 'jumlah_sumber', 'pembaruan_terakhir', 'jenis_kasus',
   ];
   const lines = rows.map((c) =>
     [
       c.slug, c.caseNumber, c.title, c.category.name, STATUS_LABEL[c.currentStatus], c.institution, c.court, c.region,
       c.filedAt, c.defendants.map((d) => `${d.name} (${d.role})`).join('; '), c.stages.length, c.sources.length,
-      c.lastActivityAt,
+      c.lastActivityAt, c.caseType,
     ]
       .map(csvCell)
       .join(','),
@@ -160,6 +162,8 @@ router.get('/:key', optionalAuth, async (req, res) => {
       include: {
         category: true,
         defendants: { orderBy: { createdAt: 'asc' } },
+        relatedCases: { where: { isActive: true }, select: { slug: true, title: true } },
+        relatedFrom: { where: { isActive: true }, select: { slug: true, title: true } },
         stages: {
           orderBy: [{ startedAt: 'asc' }, { createdAt: 'asc' }],
           include: {

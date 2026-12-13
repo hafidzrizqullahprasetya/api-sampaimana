@@ -1,4 +1,5 @@
-const { STATUS_ORDER } = require('./labels');
+const { CASE_STAGES } = require('./labels');
+const VERDICT_STAGES = CASE_STAGES.HUKUM.filter((stage) => stage !== 'UPAYA_HUKUM');
 const { slugify } = require('./slug');
 const { DAY_MS } = require('./dates');
 
@@ -60,10 +61,10 @@ const stageDurations = (stages, { verifiedOnly = false } = {}) => {
 /** Aggregate numbers for a set of cases. */
 const summarize = (cases) => {
   const days = cases.map(investigationToVerdictDays).filter((d) => d !== null);
-  const perStage = Object.fromEntries(STATUS_ORDER.map((t) => [t, []]));
+  const perStage = Object.fromEntries(VERDICT_STAGES.map((t) => [t, []]));
   cases.forEach((c) =>
     stageDurations(c.stages, { verifiedOnly: true }).forEach(({ stageType, days: d }) => {
-      if (perStage[stageType]) perStage[stageType].push(d);
+      perStage[stageType]?.push(d);
     }),
   );
   const stages = cases.flatMap((c) => c.stages || []);
@@ -78,7 +79,7 @@ const summarize = (cases) => {
     avgDays: average(days),
     minDays: days.length ? round1(Math.min(...days)) : null,
     maxDays: days.length ? round1(Math.max(...days)) : null,
-    medianDaysPerStage: Object.fromEntries(STATUS_ORDER.map((t) => [t, median(perStage[t])])),
+    medianDaysPerStage: Object.fromEntries(VERDICT_STAGES.map((t) => [t, median(perStage[t])])),
     verifiedStages: stages.filter((s) => s.verified).length,
     stages: stages.length,
   };
